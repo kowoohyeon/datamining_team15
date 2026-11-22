@@ -1052,7 +1052,7 @@
       "source": "merged/README.md",
       "target": "README.md",
       "source_sha256": "ea06b248c4dbddf1b4fe883821cf637eb27fedbe6b7045bc87e90fdd712622f9",
-      "target_sha256": "0944ff4f764636937420b60f0e658495be7e261daf8e65a4aa4876dcd86c4b25",
+      "target_sha256": "d96bb3ad15684221f313233d5f71bee4c4f4fd5107995fd2e532618a0e317744",
       "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure"
     }
   ],
@@ -1090,5 +1090,32 @@
     "source_file_changes_during_integration": [],
     "stable": true
   },
-  "git_byte_preservation": ".gitattributes sets * -text to retain supplied artifact SHA256 across platforms"
+  "git_byte_preservation": ".gitattributes sets * -text to retain supplied artifact SHA256 across platforms",
+  "team_information_update": {
+    "date_kst": "2026-11-22",
+    "source": "user provided names, roles and Apriori student ID",
+    "members": [
+      {
+        "part": "A",
+        "algorithm": "Item-based CF",
+        "name": "이성호",
+        "student_id": null,
+        "student_id_status": "사용자가 추후 제공 예정"
+      },
+      {
+        "part": "B",
+        "algorithm": "k-means",
+        "name": "고우현",
+        "student_id": null,
+        "student_id_status": "미확인"
+      },
+      {
+        "part": "C",
+        "algorithm": "Apriori",
+        "name": "양기찬",
+        "student_id": "202220782",
+        "student_id_status": "사용자 제공"
+      }
+    ]
+  }
 }

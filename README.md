@@ -3,7 +3,7 @@
 SCE331 Data Mining 팀 프로젝트 (주제 1-A Movie Recommendation)
 
 - **팀:** 15  
-- **팀원:** \[이름 (학번)\] – 파트 A Item-based CF / 고우현 (\[학번\]) – 파트 B k-means / \[이름 (학번)\] – 파트 C Apriori  
+- **팀원:** 이성호 (학번 확인 대기) – 파트 A Item-based CF / 고우현 (학번 확인 대기) – 파트 B k-means / 양기찬 (202220782) – 파트 C Apriori  
 - **보고서:** `Team15_Report.pdf` (제출 commit: `[전체 commit hash]`)
 
 저장소: [https://github.com/kowoohyeon/datamining_team15](https://github.com/kowoohyeon/datamining_team15)
@@ -175,9 +175,9 @@ python common_eval.py --data ml-100k --results results --out eval_out
 
 | 사용자 | 도구·모델, 기간 | 도움받은 작업 | 영향 받은 파일·섹션 | 검증·수정 방법 |
 | :---- | :---- | :---- | :---- | :---- |
-| 파트 A | OpenAI ChatGPT (사용자 표기 GPT-6), 2026-11-14–21 | 요구사항 정리, CF 구현 초안, 점검 코드, 보고서 초안·교정 | `notebooks/01_cf.ipynb`, 보고서 3.1·5.2 | 공유 보고서는 Colab 실행·CSV PASS·보고서 수치 대조를 기록한다. |
+| 파트 A (이성호) | OpenAI ChatGPT (사용자 표기 GPT-6), 2026-11-14–21 | 요구사항 정리, CF 구현 초안, 점검 코드, 보고서 초안·교정 | `notebooks/01_cf.ipynb`, 보고서 3.1·5.2 | 공유 보고서는 Colab 실행·CSV PASS·보고서 수치 대조를 기록한다. |
 | 파트 B (고우현) | OpenAI Codex (모델 표기 GPT-6.1 SOL, 사용자 제공 정보; 정확한 배포 ID·빌드 미확인), 2026-11-19–22 | 명세 분석, k-means 설계·코드·개인 보고서·README 작성, 출처·실행물 검토, 코드 학습 문답 | `notebooks/02_kmeans.ipynb`, `outputs/kmeans/`, 개인 초안, 보고서 본인 파트·AI 공개 | 고우현은 기존 새 Colab 세션 전체 실행·결과 보관 및 15개 실제 문답에 참여했다. Codex는 원자료·hash·저장 CSV·가상 경계 사례를 검사했다. 전체 코드 숙달·독립 작성·직접 수정 완료로 확대하지 않는다. |
-| 파트 C | Anthropic Claude (사용자 표기 Claude Opus 5.5), 2026-11-14–21 | Apriori 초안, 선택 규칙·interest 실험 제안, 초안 수정, 참고문헌 서지 | `notebooks/03_apriori.ipynb`, 보고서 3.3·5.4 | 공유 보고서는 Colab 전체 실행·assert·출력 수치·서지 확인을 기록한다. |
+| 파트 C (양기찬) | Anthropic Claude (사용자 표기 Claude Opus 5.5), 2026-11-14–21 | Apriori 초안, 선택 규칙·interest 실험 제안, 초안 수정, 참고문헌 서지 | `notebooks/03_apriori.ipynb`, 보고서 3.3·5.4 | 공유 보고서는 Colab 전체 실행·assert·출력 수치·서지 확인을 기록한다. |
 | 공통 | Anthropic Claude (사용자 표기 Claude Fable 5.2, Claude Opus 5.5), 2026-11-14–22 | 주제·알고리즘 검토, 작업 가이드, 공통 채점 코드, 보고서 통합·README | `common_eval.py`, `notebooks/04_evaluate.ipynb`, 보고서·README | 공유 보고서는 채점 독립 재실행과 초안·CSV 수치 대조 및 팀원 검토를 기록한다. |
 | 저장소 구성 (고우현) | OpenAI Codex (사용자 제공 모델 표기 GPT-6.1 SOL; 정확한 배포 ID·빌드 미확인), 2026-11-22 | 공유 파일 취합·버전 기록, 경로 정비, CSV 복사 셀, README 정비, 제공된 공통 채점 코드로 로컬 재검사 | `notebooks/` 설정 셀·복사 셀·안내, README, 파일 배치, import manifest | Codex가 원본·대상 hash, notebook 형식·경로, CSV 중복본 일치와 공통 채점 결과를 검사한다. 기존 실험 CSV·그림·공통 채점 코드는 보존한다. 변경된 notebook의 새 Colab 전체 실행·사람의 최종 검토는 미확인이다. |
 
