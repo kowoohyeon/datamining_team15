@@ -1052,7 +1052,7 @@
       "source": "merged/README.md",
       "target": "README.md",
       "source_sha256": "ea06b248c4dbddf1b4fe883821cf637eb27fedbe6b7045bc87e90fdd712622f9",
-      "target_sha256": "fbb8a7f402657918949be7022a5517e765dfe1c5733d7e8890640246cf328f14",
+      "target_sha256": "0944ff4f764636937420b60f0e658495be7e261daf8e65a4aa4876dcd86c4b25",
       "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure"
     }
   ],
@@ -1089,5 +1089,6 @@
     "checked_downloaded_files": 67,
     "source_file_changes_during_integration": [],
     "stable": true
-  }
+  },
+  "git_byte_preservation": ".gitattributes sets * -text to retain supplied artifact SHA256 across platforms"
 }

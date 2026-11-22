@@ -28,6 +28,8 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 
 ```
 .
+├─ .gitignore
+├─ .gitattributes              # 원본 바이트·SHA256 보존
 ├─ README.md
 ├─ requirements.txt
 ├─ Team15_Report.pdf
@@ -46,6 +48,8 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 ├─ results/                    # 채점 입력: recs_*.csv, preds_*.csv (세 파트 + baseline)
 └─ eval_out/                   # 채점 결과: tab_final_*.csv, tab_coldstart.csv, fig_final_*.png, fig_coldstart.png
 ```
+
+`.gitattributes`는 Git의 줄바꿈 자동 변환을 막아 보관된 원본 파일의 SHA256을 유지한다.
 
 과제 지침에 따라 원본 데이터 파일(`ml-100k/`, `ml-100k.zip`)은 repository에 포함하지 않는다 (`.gitignore`).
 
