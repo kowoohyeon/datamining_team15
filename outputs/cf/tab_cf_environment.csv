@@ -1,0 +1,15 @@
+key,value
+python,3.13.5
+numpy,2.3.5
+pandas,2.2.3
+matplotlib,3.10.8
+data_url,https://files.grouplens.org/datasets/movielens/ml-100k.zip
+data_access_utc,2026-11-18 00:48:23 UTC
+seed,42
+k_candidates,"5,10,20,40,80"
+selected_k,20
+similarity_centering,item mean
+missing_value_representation,0 after item-mean centering
+neighbor_rule,top-k positive similarities only
+prediction_fallback,"item mean, then global mean"
+total_5fold_runtime_seconds,15.961

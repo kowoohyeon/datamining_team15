@@ -1,0 +1,16 @@
+file,separator,contents,used_for,rows,bytes
+u.data,tab,"모든 평점 (user, item, rating, timestamp)",기술통계·그림,100000,1979173
+u.item,|,"영화 정보 (제목, 개봉일, IMDb URL, 장르 19개 0/1)","제목 표시, 장르(k-means)",1682,236344
+u.user,|,"사용자 정보 (나이, 성별, 직업, 우편번호)",기술통계만,943,22628
+u.genre,|,장르 이름과 번호,장르 이름,19,202
+u.info,space,사용자·영화·평점 수,규모 확인,3,36
+u1.base,tab,fold 1 train (80%),학습,80000,1586544
+u2.base,tab,fold 2 train (80%),학습,80000,1583948
+u3.base,tab,fold 3 train (80%),학습,80000,1582546
+u4.base,tab,fold 4 train (80%),학습,80000,1581878
+u5.base,tab,fold 5 train (80%),학습,80000,1581776
+u1.test,tab,fold 1 test (20%),평가,20000,392629
+u2.test,tab,fold 2 test (20%),평가,20000,395225
+u3.test,tab,fold 3 test (20%),평가,20000,396627
+u4.test,tab,fold 4 test (20%),평가,20000,397295
+u5.test,tab,fold 5 test (20%),평가,20000,397397

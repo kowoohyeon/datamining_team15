@@ -1,0 +1,33 @@
+statistic,value
+users,943
+movies,1682
+ratings,100000
+density (filled cells of user x movie matrix),0.063
+mean rating,3.5299
+std of rating,1.1257
+share of ratings >= 4 (liked),0.5537
+ratings per user: min,20
+ratings per user: median,65.0
+ratings per user: mean,106.0445
+ratings per user: max,737
+ratings per movie: min,1
+ratings per movie: median,27.0
+ratings per movie: mean,59.453
+ratings per movie: max,583
+movies with < 10 ratings,530
+movies with exactly 1 rating,141
+share of ratings on top 20% movies,0.6472
+rating period: first,1997-09-20
+rating period: last,1998-04-22
+movie release year: min,1922
+movie release year: median,1995
+movie release year: max,1998
+movies released 1990 or later (share),0.8014
+movies with missing release date,1
+genres per movie: mean,1.72
+movies with 2+ genres (share),0.5048
+user age: min,7
+user age: median,31.0
+user age: max,73
+users: male share,0.7105
+users: occupations,21

@@ -1,0 +1,121 @@
+{
+  "executed_at_kst": "2026-11-19T05:25:35.619337+09:00",
+  "execution_environment": "Google Colab",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0"
+  },
+  "seed": 42,
+  "K_candidates": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "selected_K": 2,
+  "selection_rule": "max sub_train silhouette; exact ties use smaller K; SSE is diagnostic only",
+  "min_cluster_ratings_for_recommendation": 5,
+  "KMeans": {
+    "init": "k-means++",
+    "n_init": 20,
+    "max_iter": 300,
+    "tol": 0.0001,
+    "algorithm": "lloyd",
+    "random_state": 42
+  },
+  "validation": {
+    "base_rows": 80000,
+    "sub_train_rows": 71997,
+    "valid_rows": 8003,
+    "original_index_sha256": "3f22206d8c913974bb9ff46fef136cfcbe2d6791d2dfb4b337fcf16fa38b863b",
+    "valid_ratings_used_for_K": false
+  },
+  "test_rating_loaded": false,
+  "final_test_metrics_computed": false,
+  "profile_fold": 1,
+  "data_acquisition": {
+    "source_url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+    "acquired_at_kst": "2026-11-19T05:24:21.004677+09:00",
+    "acquisition_kind": "download",
+    "archive_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
+  },
+  "input_sha256": {
+    "README": "4883b8cf340ed0059971b33f56ad3adc88a40792108ebca3d24aafc4c82e8b52",
+    "u.item": "553841ebc7de3a0fd0d6b62a204ea30c1e651aacfb2814c7a6584ac52f2c5701",
+    "u.genre": "9757e0d3e6b298159a80dd48eaf938114690e911e39af97a76949ef1663610bb",
+    "u1.base": "ce253ec86c448b44fb3ba9a30d12dcfc2e9210cbde71efada3730c22e9ac212a",
+    "u1.test": "18c6014a4b2c7324f250a63f8904a7b16b2b19f911129e346141507b0cbac950",
+    "u2.base": "6c06f0b5df4b256da1a994f3ac66edc8da4d3f09bc9282df6b14d893366d703e",
+    "u2.test": "4de658d1e04ed9104629509a2e2528fce833ac8e048280183f1df167632038c3",
+    "u3.base": "afdc155c291c6edc41c0407e39d7462eb98d341e064f0b0a12175b80b3c4af5d",
+    "u3.test": "0f548b51c78327de4c156461d3e430b7e5579fe2b5681586a59416e48fd35f6d",
+    "u4.base": "219f0f4d40dfe9c5141d425f53fa91ee23ed275f14e280bbf1b50117afb064ca",
+    "u4.test": "7c02ad0a1e7ab1083c8b9d4b627203a051dd7b5eab46d99fa44de33470de8db9",
+    "u5.base": "a9574e59ce961eec2121627760b6e9b0974ce1637b3fe69ac32cb14a4bfab485",
+    "u5.test": "351cc52e0d15b6c721466276fc24671d40936899e3d01fadeaf312915b8c5634"
+  },
+  "tuning_seconds": 2.4046073919999458,
+  "five_fold_seconds": 6.7477271820000055,
+  "total_seconds_before_version_record": 75.29588694400002,
+  "csv_audit": [
+    {
+      "fold": 1,
+      "test_users": 459,
+      "recommendation_rows": 4590,
+      "prediction_rows": 20000,
+      "status": "PASS"
+    },
+    {
+      "fold": 2,
+      "test_users": 653,
+      "recommendation_rows": 6530,
+      "prediction_rows": 20000,
+      "status": "PASS"
+    },
+    {
+      "fold": 3,
+      "test_users": 869,
+      "recommendation_rows": 8690,
+      "prediction_rows": 20000,
+      "status": "PASS"
+    },
+    {
+      "fold": 4,
+      "test_users": 923,
+      "recommendation_rows": 9230,
+      "prediction_rows": 20000,
+      "status": "PASS"
+    },
+    {
+      "fold": 5,
+      "test_users": 927,
+      "recommendation_rows": 9270,
+      "prediction_rows": 20000,
+      "status": "PASS"
+    }
+  ],
+  "output_sha256": {
+    "fig_kmeans_elbow.png": "ac32edbb4165ef33c0bbcfde10807495f671b2dafbc27a56a2aac7003602fd3e",
+    "fig_kmeans_profile.png": "7138013c67bb39b7167fb49adba0c5b668bc97316f6456ef53fa6b9c6d7b0828",
+    "preds_kmeans.csv": "6f2c656e2d97e35293df819358b94afd1cd6466ab92f448e537f20aebdfbfecf",
+    "recs_kmeans.csv": "664e3686af5dd4c3685f7fb9bbabfe972d770c5c599bda27ada9e3bc3b582128",
+    "tab_kmeans_clusters.csv": "b25474245a307cbae81c9ade13f210dba2dc61101cb826557d3f3d5d5617fd62",
+    "tab_kmeans_csv_audit.csv": "e87e153b6e97de8e71908c99f080b563ce24a13fc2c77ccd9e690396c39ac6ff",
+    "tab_kmeans_folds.csv": "0445ab8f9e85a2ffb3b5794bf8f228abf6230fb31a125343e8202abc3d8d9a77",
+    "tab_kmeans_genre_observers.csv": "d6ef08d116df90a0cdc8837177cb14e469188adaeea555feee57b48561072157",
+    "tab_kmeans_profile.csv": "b0dd65b4488dd9dcab1af5ada9612b2d3eca6bd23d52fcccfcbfef104effee75",
+    "tab_kmeans_tuning.csv": "d886a8400effdc823a687eb83bc1f5f1f03373282e4aaa077cc65a874dd72ed8"
+  }
+}

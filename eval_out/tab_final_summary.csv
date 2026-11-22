@@ -1,0 +1,7 @@
+method,type,n_folds,precision_mean,precision_std,recall_mean,recall_std,ndcg_mean,ndcg_std,coverage_mean,coverage_std,rule_share_mean,rule_share_std,rule_user_share_mean,rule_user_share_std,n_users_mean,rmse_mean,rmse_std,mae_mean,mae_std
+globalmean,baseline,5,,,,,,,,,,,,,,1.1256,0.0174,0.9447,0.0146
+itemmean,baseline,5,,,,,,,,,,,,,,1.0246,0.0071,0.8174,0.0068
+popularity,baseline,5,0.1568,0.0372,0.1361,0.0111,0.1982,0.0326,0.0352,0.0046,,,,,743.4,,,,
+apriori,algorithm,5,0.2218,0.0503,0.1776,0.015,0.2871,0.0437,0.0581,0.0043,0.7859,0.0107,0.953,0.0107,743.4,,,,
+cf,algorithm,5,0.0022,0.0037,0.0008,0.0008,0.0018,0.0023,0.2141,0.0378,,,,,743.4,0.97,0.01,0.7645,0.0081
+kmeans,algorithm,5,0.0593,0.0137,0.0367,0.0041,0.0631,0.0123,0.0263,0.0032,,,,,743.4,1.0341,0.0077,0.8237,0.0076

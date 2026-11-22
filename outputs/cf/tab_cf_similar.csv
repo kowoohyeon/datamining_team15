@@ -1,0 +1,16 @@
+movie_id,movie_title,movie_train_rating_count,neighbor_rank,similar_movie_id,similar_movie_title,similarity,common_users
+50,Star Wars (1977),484,1,181,Return of the Jedi (1983),0.505105,353
+50,Star Wars (1977),484,2,172,"Empire Strikes Back, The (1980)",0.401629,244
+50,Star Wars (1977),484,3,174,Raiders of the Lost Ark (1981),0.274238,268
+50,Star Wars (1977),484,4,210,Indiana Jones and the Last Crusade (1989),0.208700,219
+50,Star Wars (1977),484,5,194,"Sting, The (1973)",0.201276,144
+181,Return of the Jedi (1983),422,1,50,Star Wars (1977),0.505105,353
+181,Return of the Jedi (1983),422,2,172,"Empire Strikes Back, The (1980)",0.410571,222
+181,Return of the Jedi (1983),422,3,174,Raiders of the Lost Ark (1981),0.268191,240
+181,Return of the Jedi (1983),422,4,204,Back to the Future (1985),0.211291,201
+181,Return of the Jedi (1983),422,5,210,Indiana Jones and the Last Crusade (1989),0.209805,200
+258,Contact (1997),402,1,729,Nell (1994),0.142690,42
+258,Contact (1997),402,2,655,Stand by Me (1986),0.140956,93
+258,Contact (1997),402,3,1294,Ayn Rand: A Sense of Life (1997),0.133477,5
+258,Contact (1997),402,4,754,Red Corner (1997),0.131488,27
+258,Contact (1997),402,5,751,Tomorrow Never Dies (1997),0.129205,90

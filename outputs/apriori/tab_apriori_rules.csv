@@ -1,0 +1,11 @@
+X,X_title,Y,Y_title,support,confidence,lift
+166,Manon of the Spring (Manon des sources) (1986),165,Jean de Florette (1986),0.033,0.738,16.169
+165,Jean de Florette (1986),166,Manon of the Spring (Manon des sources) (1986),0.033,0.721,16.169
+226,Die Hard 2 (1990),550,Die Hard: With a Vengeance (1995),0.031,0.558,10.103
+550,Die Hard: With a Vengeance (1995),226,Die Hard 2 (1990),0.031,0.558,10.103
+189,"Grand Day Out, A (1992)",169,"Wrong Trousers, The (1993)",0.035,0.892,9.547
+430,Duck Soup (1933),663,Being There (1979),0.032,0.5,7.03
+517,Manhattan (1979),514,Annie Hall (1977),0.038,0.75,6.859
+227,Star Trek VI: The Undiscovered Country (1991),230,Star Trek IV: The Voyage Home (1986),0.034,0.542,6.812
+1039,Hamlet (1996),190,Henry V (1989),0.031,0.527,6.132
+408,"Close Shave, A (1995)",169,"Wrong Trousers, The (1993)",0.049,0.548,5.862

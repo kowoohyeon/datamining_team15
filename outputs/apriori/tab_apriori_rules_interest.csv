@@ -1,0 +1,11 @@
+X,X_title,Y,Y_title,support,confidence,interest,lift,P(Y)
+189,"Grand Day Out, A (1992)",169,"Wrong Trousers, The (1993)",0.035,0.892,0.798,9.547,0.093
+166,Manon of the Spring (Manon des sources) (1986),165,Jean de Florette (1986),0.033,0.738,0.692,16.169,0.046
+165,Jean de Florette (1986),166,Manon of the Spring (Manon des sources) (1986),0.033,0.721,0.676,16.169,0.045
+517,Manhattan (1979),514,Annie Hall (1977),0.038,0.75,0.641,6.859,0.109
+229,Star Trek III: The Search for Spock (1984),228,Star Trek: The Wrath of Khan (1982),0.031,0.725,0.598,5.691,0.127
+380,Star Trek: Generations (1994),222,Star Trek: First Contact (1996),0.033,0.775,0.593,4.269,0.182
+472,Dragonheart (1996),121,Independence Day (ID4) (1996),0.035,0.786,0.593,4.067,0.193
+505,Dial M for Murder (1954),185,Psycho (1960),0.033,0.738,0.577,4.574,0.161
+488,Sunset Blvd. (1950),185,Psycho (1960),0.034,0.727,0.566,4.507,0.161
+68,"Crow, The (1994)",195,"Terminator, The (1984)",0.041,0.75,0.564,4.037,0.186

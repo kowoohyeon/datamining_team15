@@ -1,0 +1,16 @@
+file,variable,dtype,n_unique,missing,range_or_example
+u.data,user,int64,943,0,1–943
+u.data,item,int64,1682,0,1–1682
+u.data,rating,int64,5,0,1–5
+u.data,timestamp,int64,49282,0,874724710–893286638
+u.item,item,int64,1682,0,1–1682
+u.item,title,object,1664,0,"Toy Story (1995), GoldenEye (1995), Four Rooms (1995) …"
+u.item,release_date,object,240,1,"01-Jan-1995, 22-Jan-1996, 14-Aug-1995 …"
+u.item,video_release_date,float64,0,1682,(all missing)
+u.item,imdb_url,object,1660,3,"http://us.imdb.com/M/title-exact?Toy%20Story%20(1995), http://us.imdb.com/M/title-exact?GoldenEye%20(1995), http://us.imdb.com/M/title-exact?Four%20Rooms%20(1995) …"
+u.user,user,int64,943,0,1–943
+u.user,age,int64,61,0,7–73
+u.user,gender,object,2,0,"M, F …"
+u.user,occupation,object,21,0,"technician, other, writer …"
+u.user,zip,object,795,0,"85711, 94043, 32067 …"
+u.item,genre flags (19),int64 (0/1),2,0,"unknown, Action, Adventure, Animation …"
