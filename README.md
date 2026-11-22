@@ -3,7 +3,7 @@
 SCE331 Data Mining 팀 프로젝트 (주제 1-A Movie Recommendation)
 
 - **팀:** 15  
-- **팀원:** 이성호 (202220698) – 파트 A Item-based CF / 고우현 (학번 확인 대기) – 파트 B k-means / 양기찬 (202220782) – 파트 C Apriori  
+- **팀원:** 이성호 (202220698) – 파트 A Item-based CF / 고우현 (202020788) – 파트 B k-means / 양기찬 (202220782) – 파트 C Apriori  
 - **보고서:** `Team15_Report.pdf` (제출 commit: `[전체 commit hash]`)
 
 저장소: [https://github.com/kowoohyeon/datamining_team15](https://github.com/kowoohyeon/datamining_team15)

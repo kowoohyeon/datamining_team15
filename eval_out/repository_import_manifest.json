@@ -1052,7 +1052,7 @@
       "source": "merged/README.md",
       "target": "README.md",
       "source_sha256": "ea06b248c4dbddf1b4fe883821cf637eb27fedbe6b7045bc87e90fdd712622f9",
-      "target_sha256": "32e968c0ae2c0593ea06540e68d2fa7afb7d5e3735fa93f93a5b9c652a4e1718",
+      "target_sha256": "19fe283e13686111289b121a5d59659130db01a6651c02d736313ff23e1fe796",
       "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure"
     }
   ],
@@ -1093,7 +1093,7 @@
   "git_byte_preservation": ".gitattributes sets * -text to retain supplied artifact SHA256 across platforms",
   "team_information_update": {
     "date_kst": "2026-11-22",
-    "source": "user provided names, roles, CF student ID and Apriori student ID",
+    "source": "user confirmed all three names, algorithm roles and student IDs",
     "members": [
       {
         "part": "A",
@@ -1106,8 +1106,8 @@
         "part": "B",
         "algorithm": "k-means",
         "name": "고우현",
-        "student_id": null,
-        "student_id_status": "미확인"
+        "student_id": "202020788",
+        "student_id_status": "사용자 제공"
       },
       {
         "part": "C",
