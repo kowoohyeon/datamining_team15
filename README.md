@@ -8,7 +8,7 @@ SCE331 Data Mining 팀 프로젝트 (주제 1-A Movie Recommendation)
 
 저장소: [https://github.com/kowoohyeon/datamining_team15](https://github.com/kowoohyeon/datamining_team15)
 
-현재 자료는 공유 Drive에서 2026-11-22(KST)에 가져온 검토본이다. `Team15_Report.pdf`는 `merged/Team#_Report_preview.pdf`를 내용 변경 없이 복사한 10쪽 미리보기이다. `Z_final_submission/`은 수집 시점에 비어 있다. 팀원·학번·제출 commit 등의 빈칸을 채운 최종 PDF는 추후 교체한다.
+2026-11-28(KST)에 공유 Drive 업데이트를 반영했다. `Team15_Report.pdf`는 최신 `merged/Team15_Report.docx`의 내용을 Google 문서 PDF 내보내기로 가져온 9쪽 파일이다. 보고서 원문을 직접 수정하지 않았다. 팀 번호·이름·학번·GitHub URL이 반영됐으며, 최종 commit hash와 일부 담당·기여·AI 공개의 최종화는 남아 있다. `Z_final_submission/`은 수집 시점에 비어 있다.
 
 경로를 정비한 notebook의 새 Colab 전체 실행·사람의 검토는 아직 확인되지 않았다. 파일 이동과 경로 수정은 실험 방법·파라미터 변경을 포함하지 않는다. 원본 출처·hash·변경 범위는 `eval_out/repository_import_manifest.json`에 기록한다.
 
@@ -67,7 +67,7 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 
 - **출처:** GroupLens Research, University of Minnesota, "MovieLens 100K Dataset" — [https\://grouplens.org/datasets/movielens/100k/](https://grouplens.org/datasets/movielens/100k/)  
 - **내려받은 파일:** [https\://files.grouplens.org/datasets/movielens/ml-100k.zip](https://files.grouplens.org/datasets/movielens/ml-100k.zip) (접근일 2026-11-21)  
-- **획득 방법:** 각 notebook의 첫 셀이 직접 내려받는다. 따로 준비할 것은 없다.
+- **획득 방법:** notebook의 데이터 획득 셀에서 공식 ZIP을 내려받는다. 저장소 준비와 실행 환경 설치는 아래 Colab 절차를 따른다.
 
 ```sh
 wget -q https://files.grouplens.org/datasets/movielens/ml-100k.zip
@@ -135,6 +135,10 @@ drive.mount('/content/drive')
 python common_eval.py --data ml-100k --results results --out eval_out
 ```
 
+`04_evaluate.ipynb`에는 CF 추천 원인 분석 표를 생성하는 새 셀이 포함된다. `tab_cf_rec_analysis.csv` 재현에는 이 notebook의 추가 분석 셀을 실행한다. 위 명령줄 실행은 기존 공통 채점 표·그림을 생성하는 범위이다.
+
+2026-11-28 Codex는 제공된 추가 분석 셀의 입출력 경로만 로컬 검증 폴더로 연결해 실행했고, 5개 fold 분석값이 공유 CSV와 일치함을 확인했다. 새 Colab에서 사람이 notebook 전체를 실행한 것으로 기록하지 않는다.
+
 재실행 전 저장된 결과와 원본 hash는 `eval_out/repository_import_manifest.json`의 수집 기록으로 대조한다. `outputs/data_overview/fig_pipeline_ko.png`는 공통 폴더에서 제공된 pipeline 그림이며, data_overview notebook이 생성한 그림으로 표시하지 않는다.
 
 ## Evaluation
@@ -158,7 +162,7 @@ python common_eval.py --data ml-100k --results results --out eval_out
 | Apriori | **0.222 ± 0.050** | **0.178 ± 0.015** | **0.287 ± 0.044** | N/A | N/A |
 
 - 평점 예측은 Item-based CF가, Top-10 추천은 Apriori가 가장 좋았다. Apriori만 인기도 baseline을 다섯 fold 모두에서 넘었다.  
-- CF가 추천한 영화는 train 평점이 1–2개뿐인 영화에 몰려 있어 Top-10 성능이 낮았다 (보고서 5.2절).  
+- 최신 보고서 5.2절과 `eval_out/tab_cf_rec_analysis.csv`는 CF 추천의 약 65–85%가 train 평점이 모두 5점이어서 중심화 벡터가 0이고, 유사도 이웃 없이 영화 평균 5점으로 예측된 영화임을 설명한다. 단순히 평점 수가 적다는 설명에서 원인을 더 구체화했다.  
 - 표와 그림: `eval_out/tab_final_report.csv`, `eval_out/fig_final_ranking.png`, `eval_out/fig_final_rmse.png`, `eval_out/fig_coldstart.png`
 
 ## References and external code
@@ -179,6 +183,6 @@ python common_eval.py --data ml-100k --results results --out eval_out
 | 파트 B (고우현) | OpenAI Codex (모델 표기 GPT-6.1 SOL, 사용자 제공 정보; 정확한 배포 ID·빌드 미확인), 2026-11-19–22 | 명세 분석, k-means 설계·코드·개인 보고서·README 작성, 출처·실행물 검토, 코드 학습 문답 | `notebooks/02_kmeans.ipynb`, `outputs/kmeans/`, 개인 초안, 보고서 본인 파트·AI 공개 | 고우현은 기존 새 Colab 세션 전체 실행·결과 보관 및 15개 실제 문답에 참여했다. Codex는 원자료·hash·저장 CSV·가상 경계 사례를 검사했다. 전체 코드 숙달·독립 작성·직접 수정 완료로 확대하지 않는다. |
 | 파트 C (양기찬) | Anthropic Claude (사용자 표기 Claude Opus 5.5), 2026-11-14–21 | Apriori 초안, 선택 규칙·interest 실험 제안, 초안 수정, 참고문헌 서지 | `notebooks/03_apriori.ipynb`, 보고서 3.3·5.4 | 공유 보고서는 Colab 전체 실행·assert·출력 수치·서지 확인을 기록한다. |
 | 공통 | Anthropic Claude (사용자 표기 Claude Fable 5.2, Claude Opus 5.5), 2026-11-14–22 | 주제·알고리즘 검토, 작업 가이드, 공통 채점 코드, 보고서 통합·README | `common_eval.py`, `notebooks/04_evaluate.ipynb`, 보고서·README | 공유 보고서는 채점 독립 재실행과 초안·CSV 수치 대조 및 팀원 검토를 기록한다. |
-| 저장소 구성 (고우현) | OpenAI Codex (사용자 제공 모델 표기 GPT-6.1 SOL; 정확한 배포 ID·빌드 미확인), 2026-11-22 | 공유 파일 취합·버전 기록, 경로 정비, CSV 복사 셀, README 정비, 제공된 공통 채점 코드로 로컬 재검사 | `notebooks/` 설정 셀·복사 셀·안내, README, 파일 배치, import manifest | Codex가 원본·대상 hash, notebook 형식·경로, CSV 중복본 일치와 공통 채점 결과를 검사한다. 기존 실험 CSV·그림·공통 채점 코드는 보존한다. 변경된 notebook의 새 Colab 전체 실행·사람의 최종 검토는 미확인이다. |
+| 저장소 구성 (고우현) | OpenAI Codex (사용자 제공 모델 표기 GPT-6.1 SOL; 정확한 배포 ID·빌드 미확인), 2026-11-22 및 28 | 공유 파일 취합·버전 기록, 경로 정비, CSV 복사 셀, README·작업 목록 정비, 공통 채점 로컬 재검사, 11월 28일 업데이트 대조·DOCX의 PDF 내보내기·추가 CF 분석 셀 대조 | `notebooks/` 설정 셀·복사 셀·안내, README, 파일 배치, import manifest | Codex가 원본·대상 hash, notebook 형식·경로, CSV 중복본 일치와 공통 채점 결과를 검사한다. 기존 실험 CSV·그림·공통 채점 코드는 보존한다. 변경된 notebook의 새 Colab 전체 실행·사람의 최종 검토는 미확인이다. |
 
-현재 PDF는 공유 미리보기의 원문을 보존한 것이다. 저장소 구성의 추가 AI 사용과 검증 주체 구분, 최종 경로·팀 정보·commit은 제출 PDF에도 반영해야 한다. 새로운 팀 실험이나 사람의 실행·검토를 수행한 것으로 기록하지 않는다. AI 출력을 사실의 근거로 인용하지 않으며 제출 책임은 팀에 있다.
+현재 PDF는 2026-11-28에 확인한 공유 DOCX의 내용을 PDF로 내보낸 것이다. 저장소 구성의 추가 AI 사용과 검증 주체 구분, 최종 경로·팀 정보·commit은 제출 PDF에도 반영해야 한다. 새로운 팀 실험이나 사람의 실행·검토를 수행한 것으로 기록하지 않는다. AI 출력을 사실의 근거로 인용하지 않으며 제출 책임은 팀에 있다.

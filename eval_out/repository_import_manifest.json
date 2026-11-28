@@ -1,5 +1,5 @@
 {
-  "imported_at_kst": "2026-11-22T21:14:54.571132+09:00",
+  "imported_at_kst": "2026-11-28T12:45:01.149555+09:00",
   "source_folder": "https://drive.google.com/drive/folders/11EFVGiT3ovfNpAElOm6_bgYj9A8Y8wG9",
   "downloaded_artifact_count": 67,
   "source_items": [
@@ -427,22 +427,13 @@
       "sha256": "ea06b248c4dbddf1b4fe883821cf637eb27fedbe6b7045bc87e90fdd712622f9"
     },
     {
-      "id": "1giyNCvBXLjFf6p7HilWLbyzyP6uiOFN1",
-      "path": "merged/Team#_Report.docx",
-      "name": "Team#_Report.docx",
+      "id": "13hsDoaY6cAMCXl6nraDLYhTChD-76p9o",
+      "path": "merged/Team15_Report.docx",
+      "name": "Team15_Report.docx",
       "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "modified_ms": 1795345849452,
-      "bytes": 2086992,
-      "sha256": "49c6d639514b1680bad3a8a05e2dd193dfd01c826802b0d7b8c1c7b0c351ea1b"
-    },
-    {
-      "id": "1qh0KiGe1eprZLUWuKME6roq_1JvpwVgc",
-      "path": "merged/Team#_Report_preview.pdf",
-      "name": "Team#_Report_preview.pdf",
-      "mime": "application/pdf",
-      "modified_ms": 1795332359537,
-      "bytes": 1207864,
-      "sha256": "079615afa6fd6b28314b8c93454558296bc01f6615e82a17ee66a207ffef07e9"
+      "modified_ms": 1795706312344,
+      "bytes": 1264874,
+      "sha256": "3c33b518677a55313179c142b571812044fd0e468028e42cc3fc0f54c88571cd"
     },
     {
       "id": "12rFpxYTvThFEGcj8KI580Tx_50fpXYzj",
@@ -479,6 +470,15 @@
       "modified_ms": 1795331658037,
       "bytes": 56610,
       "sha256": "dada0f44a06efb7448e7a09155be72baee3957e5887c0441610c631cd39dbdbe"
+    },
+    {
+      "id": "1JDEUtmtG_JTvWmCRmSIqAoBGsOsnHq-W",
+      "path": "merged/eval_out/tab_cf_rec_analysis.csv",
+      "name": "tab_cf_rec_analysis.csv",
+      "mime": "text/csv",
+      "modified_ms": 1795704849584,
+      "bytes": 152,
+      "sha256": "81165d7f7af7c4a0c36b5b622c05c5753b2452f8b5dbeba523f57b1f092eeec2"
     },
     {
       "id": "1GWCmGusI0xxBH2thYxQ2QM1cy_zJ6WDV",
@@ -521,9 +521,9 @@
       "path": "merged/evaluate.ipynb",
       "name": "evaluate.ipynb",
       "mime": "application/json",
-      "modified_ms": 1795331668760,
-      "bytes": 346385,
-      "sha256": "bcb4ad5bbd16f633fe2a822286211398019544acd480f4142be983e6d392095e"
+      "modified_ms": 1795704873880,
+      "bytes": 348568,
+      "sha256": "5a262e3366e655058ef77acc5610cb80e84829460a24f486002cd9842751416c"
     },
     {
       "id": "1Pnioa9bGsubj3LvfNyhp09pF7bde7Dh2",
@@ -623,11 +623,11 @@
       "transformation": "byte-identical copy"
     },
     {
-      "source": "merged/Team#_Report_preview.pdf",
+      "source": "merged/Team15_Report.docx",
       "target": "Team15_Report.pdf",
-      "source_sha256": "079615afa6fd6b28314b8c93454558296bc01f6615e82a17ee66a207ffef07e9",
-      "target_sha256": "079615afa6fd6b28314b8c93454558296bc01f6615e82a17ee66a207ffef07e9",
-      "transformation": "byte-identical copy"
+      "source_sha256": "3c33b518677a55313179c142b571812044fd0e468028e42cc3fc0f54c88571cd",
+      "target_sha256": "2ab3eee392f34c1cb9c2df21b09345ce899294d88242c7c890ded76da07f00f6",
+      "transformation": "Google Docs PDF export of current shared DOCX; original content not edited"
     },
     {
       "source": "A_cf/outputs/fig_cf_k.png",
@@ -1038,8 +1038,8 @@
     {
       "source": "merged/evaluate.ipynb",
       "target": "notebooks/04_evaluate.ipynb",
-      "source_sha256": "bcb4ad5bbd16f633fe2a822286211398019544acd480f4142be983e6d392095e",
-      "target_sha256": "935826eeeaba9a7543db1d13ff1dcdca5c0f112c44cdcb07a3b4767ae40443bd",
+      "source_sha256": "5a262e3366e655058ef77acc5610cb80e84829460a24f486002cd9842751416c",
+      "target_sha256": "1fa1f508deaeb290e84b895f87f3bdef14caa97fafcc57b1a0b82afc4bb039a7",
       "transformation": {
         "kind": "repository paths, provenance note, results copying",
         "original_code_cell_indices_changed": [
@@ -1052,12 +1052,19 @@
       "source": "merged/README.md",
       "target": "README.md",
       "source_sha256": "ea06b248c4dbddf1b4fe883821cf637eb27fedbe6b7045bc87e90fdd712622f9",
-      "target_sha256": "19fe283e13686111289b121a5d59659130db01a6651c02d736313ff23e1fe796",
+      "target_sha256": "c63ad316bbc79b8c58018db42eef79e3f5c055b7c3e63e71dc397691c161f092",
       "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure"
+    },
+    {
+      "source": "merged/eval_out/tab_cf_rec_analysis.csv",
+      "target": "eval_out/tab_cf_rec_analysis.csv",
+      "source_sha256": "81165d7f7af7c4a0c36b5b622c05c5753b2452f8b5dbeba523f57b1f092eeec2",
+      "target_sha256": "81165d7f7af7c4a0c36b5b622c05c5753b2452f8b5dbeba523f57b1f092eeec2",
+      "transformation": "byte-identical copy"
     }
   ],
   "excluded": "MovieLens originals/zip, coursework originals, presentation files and Python caches",
-  "report_status": "byte-identical 10-page preview; not final submission PDF",
+  "report_status": "9-page Google Docs PDF export of current shared Team15_Report.docx; final hash and disclosure finalization pending",
   "notebook_status": "original algorithm outputs preserved; repository path setup changed; fresh human Colab run pending",
   "local_common_evaluation_verification": {
     "date_kst": "2026-11-22",
@@ -1117,5 +1124,19 @@
         "student_id_status": "사용자 제공"
       }
     ]
+  },
+  "previous_repository_commit": "e5f7752f378b71bb98752fa6b1c554194da1a100",
+  "current_update_verification": {
+    "date_kst": "2026-11-28",
+    "source_cell_sha256": "ce8cd6d5b0d9086f56b1f34ec3c7ffd302dd96fa6852844e2e22c80498e56216",
+    "cell_count_found": 1,
+    "source_execution_count": 3,
+    "local_recheck_actor": "OpenAI Codex",
+    "local_recheck_scope": "provided CF analysis cell only, I/O paths redirected to verification folder; no test ratings used",
+    "matches_supplied_analysis_csv": true,
+    "fresh_human_full_Colab_run_not_claimed": true,
+    "exported_pdf_pages": 9,
+    "exported_pdf_sha256": "2ab3eee392f34c1cb9c2df21b09345ce899294d88242c7c890ded76da07f00f6",
+    "export_method": "Google Docs export?format=pdf for the shared DOCX file ID; report text not edited"
   }
 }
