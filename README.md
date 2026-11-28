@@ -10,7 +10,7 @@ SCE331 Data Mining 팀 프로젝트 (주제 1-A Movie Recommendation)
 
 2026-11-28(KST)에 공유 Drive 업데이트와 고우현의 실행 파일을 반영했다. 최신 공유 `merged/Team15_Report.docx`에서 고우현 기여·보고서 공동 작업 표기·파트 B AI 행·저장소 구성 AI 행을 수정하고 클라우드 재다운로드로 반영을 확인했다. `Team15_Report.pdf`는 수정된 공유 DOCX를 Google 문서에서 내보낸 9쪽 PDF이다. 다른 본문·그림·참고문헌과 다른 팀원의 AI 행은 보존했다. 최종 hash·발표 분담 표기·팀 전체 서식 최종 검토는 남아 있다. `Z_final_submission/`은 앞선 수집 시점에 비어 있었다.
 
-2026-11-28 고우현이 제공한 k-means 실행 notebook·outputs·results를 대조하여 설정부터 CSV 복사까지 9개 코드 셀의 순차 실행, 오류 없음, 5-fold PASS를 확인했다. 고우현은 새 Colab 창에서 안내대로 실행했다고 답했다. 백엔드 초기화 여부는 파일만으로 독립 확인하지 않는다. 나머지 네 notebook의 경로 변경본 전체 실행·사람의 검토는 아직 확인되지 않았다. 파일 이동과 경로 수정은 실험 방법·파라미터 변경을 포함하지 않는다. 원본 출처·hash·변경 범위는 `eval_out/repository_import_manifest.json`에 기록한다.
+2026-11-28 고우현이 제공한 k-means 실행 notebook·outputs·results를 대조하여 설정부터 CSV 복사까지 9개 코드 셀의 순차 실행, 오류 없음, 5-fold PASS를 확인했다. 고우현은 새 Colab 창에서 안내대로 실행했다고 답했다. 백엔드 초기화 여부는 파일만으로 독립 확인하지 않는다. 나머지 네 notebook의 경로 변경본 전체 실행·사람의 검토는 아직 확인되지 않았다. 파일 이동과 경로 수정은 실험 방법·파라미터 변경을 포함하지 않는다.
 
 ## Overview
 
@@ -61,7 +61,7 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 - 모든 난수(validation 추출, k-means 초기화)의 seed는 42이다.
 
 
-보관된 실행 환경의 주의점: CF notebook의 버전 출력은 위 통합 환경과 같지만, `outputs/cf/requirements_cf.txt`와 `outputs/cf/tab_cf_environment.csv`는 Python 3.13.5·NumPy 2.3.5·Matplotlib 3.10.8의 별도 실행을 기록한다. 해당 원본 파일을 임의로 고쳐 쓰지 않았다. 최종 재실행 뒤 실제 환경 기록과 보고서를 맞춰야 한다.
+보관된 실행 환경의 주의점: CF notebook의 버전 출력은 위 통합 환경과 같지만, `outputs/cf/tab_cf_environment.csv`는 Python 3.13.5·NumPy 2.3.5·Matplotlib 3.10.8의 별도 실행을 기록한다. 해당 원본 파일을 임의로 고쳐 쓰지 않았다. 최종 재실행 뒤 실제 환경 기록과 보고서를 맞춰야 한다.
 
 ## Data
 
@@ -151,9 +151,9 @@ python common_eval.py --data ml-100k --results results --out eval_out
 
 2026-11-28 Codex는 제공된 추가 분석 셀의 입출력 경로만 로컬 검증 폴더로 연결해 실행했고, 5개 fold 분석값이 공유 CSV와 일치함을 확인했다. 새 Colab에서 사람이 notebook 전체를 실행한 것으로 기록하지 않는다.
 
-재실행 전 저장된 결과와 원본 hash는 `eval_out/repository_import_manifest.json`의 수집 기록으로 대조한다. `outputs/data_overview/fig_pipeline_ko.png`는 공통 폴더에서 제공된 pipeline 그림이며, data_overview notebook이 생성한 그림으로 표시하지 않는다.
+`outputs/data_overview/fig_pipeline_ko.png`는 공통 폴더에서 제공된 pipeline 그림이며, data_overview notebook이 생성한 그림으로 표시하지 않는다.
 
-11월 28일 k-means의 입력 파일 13개와 기록된 출력 10개의 SHA256을 검사했다. `outputs/kmeans/`와 `results/`의 추천 38,310행·예측 100,000행은 서로 같고 이전 결과와도 바이트가 같다. K=2, 군집 표·profile·그림은 그대로이며 실행 시각과 시간 열만 갱신됐다. 기존 공통 성능 표·그림은 입력 CSV가 같으므로 이번 반영에서 다시 계산하지 않았다. 실행 검증 범위는 `eval_out/kmeans_colab_verification_20261128.json`을 따른다.
+11월 28일 k-means의 입력 파일 13개와 기록된 출력 10개의 SHA256을 검사했다. `outputs/kmeans/`와 `results/`의 추천 38,310행·예측 100,000행은 서로 같고 이전 결과와도 바이트가 같다. K=2, 군집 표·profile·그림은 그대로이며 실행 시각과 시간 열만 갱신됐다. 기존 공통 성능 표·그림은 입력 CSV가 같으므로 이번 반영에서 다시 계산하지 않았다.
 
 ## Evaluation
 
@@ -197,8 +197,8 @@ python common_eval.py --data ml-100k --results results --out eval_out
 | 파트 B (고우현) | OpenAI Codex (모델 표기 GPT-6.1 SOL, 사용자 제공 정보; 정확한 배포 ID·빌드 미확인), 2026-11-19–22 및 28 | 명세 분석, k-means 설계·코드·개인 보고서·README 작성, 출처·실행물 검토, 코드 학습 문답, 11월 28일 Colab 준비·실행물 검증 지원, 본인 기여·AI 공개 갱신 | `notebooks/02_kmeans.ipynb`, `outputs/kmeans/`, `results/recs_kmeans.csv`, `results/preds_kmeans.csv`, 개인 초안, 보고서 본인 파트·AI 공개 | 고우현은 Colab 실행·결과 보관과 15개 실제 문답에 참여했고, 11월 28일 새 Colab 창에서 안내대로 실행했다고 답했다. Codex는 9개 코드 셀의 실행 출력, 원자료·입출력 hash·CSV 및 기존 가상 경계 사례를 검사했다. 백엔드 초기화의 독립 확인·전체 코드 숙달·독립 작성을 주장하지 않는다. |
 | 파트 C (양기찬) | Anthropic Claude (사용자 표기 Claude Opus 5.5), 2026-11-14–21 | Apriori 초안, 선택 규칙·interest 실험 제안, 초안 수정, 참고문헌 서지 | `notebooks/03_apriori.ipynb`, 보고서 3.3·5.4 | 공유 보고서는 Colab 전체 실행·assert·출력 수치·서지 확인을 기록한다. |
 | 공통 | Anthropic Claude (사용자 표기 Claude Fable 5.2, Claude Opus 5.5), 2026-11-14–22 | 주제·알고리즘 검토, 작업 가이드, 공통 채점 코드, 보고서 통합·README | `common_eval.py`, `notebooks/04_evaluate.ipynb`, 보고서·README | 공유 보고서는 채점 독립 재실행과 초안·CSV 수치 대조 및 팀원 검토를 기록한다. |
-| 저장소 구성 (고우현) | OpenAI Codex (사용자 제공 모델 표기 GPT-6.1 SOL; 정확한 배포 ID·빌드 미확인), 2026-11-22 및 28 | 공유 파일 취합·버전 기록, 경로 정비, CSV 복사 셀, README·작업 목록 정비, 공통 채점 로컬 재검사, 11월 28일 Drive 업데이트 대조·DOCX의 PDF 내보내기·CF 분석 셀 대조·k-means 재실행 파일 반영·보고서 본인 기여/AI 공개 정비 | `notebooks/` 설정 셀·복사 셀·안내, README, 공동 보고서 DOCX 수정본의 본인 기여·AI 공개, 파일 배치, import manifest, `eval_out/kmeans_colab_verification_20261128.json` | Codex가 원본·대상 hash, notebook 형식·9개 기존 코드 셀과 새 출력 보존, CSV 중복본 일치와 기존 공통 채점 결과를 검사했다. k-means만 이번 사람 실행 파일을 확인했고 나머지 네 notebook의 사람 전체 재실행은 미확인이다. 보고서 최종화는 팀 공동 작업으로 남는다. |
+| 저장소 구성 (고우현) | OpenAI Codex (사용자 제공 모델 표기 GPT-6.1 SOL; 정확한 배포 ID·빌드 미확인), 2026-11-22 및 28 | 공유 파일 취합·버전 기록, 경로 정비, CSV 복사 셀, README·작업 목록 정비, 공통 채점 로컬 재검사, 11월 28일 Drive 업데이트 대조·DOCX의 PDF 내보내기·CF 분석 셀 대조·k-means 재실행 파일 반영·보고서 본인 기여/AI 공개 정비 | `notebooks/` 설정 셀·복사 셀·안내, README, 공동 보고서 DOCX 수정본의 본인 기여·AI 공개, 파일 배치 | Codex가 원본·대상 hash, notebook 형식·9개 기존 코드 셀과 새 출력 보존, CSV 중복본 일치와 기존 공통 채점 결과를 검사했다. k-means만 이번 사람 실행 파일을 확인했고 나머지 네 notebook의 사람 전체 재실행은 미확인이다. 보고서 최종화는 팀 공동 작업으로 남는다. |
 
 현재 PDF는 2026-11-28에 고우현의 기여·AI 공개를 반영한 공유 DOCX에서 내보낸 것이다. 저장소 구성의 AI 사용과 사람/Codex의 검증 구분은 README와 맞췄다. 최종 commit hash·발표 분담과 팀 전체 최종 서식 확인은 남아 있다. k-means의 이번 실행 확인을 다른 팀 notebook의 재실행이나 팀 보고서 최종 승인으로 확대하지 않는다. AI 출력을 사실의 근거로 인용하지 않으며 제출 책임은 팀에 있다.
 
-2026-11-28 Google Drive 데스크톱 동기화 파일에 준비한 네 곳의 수정을 반영했다. 같은 파일 ID의 클라우드 DOCX를 다시 내려받아 수정본과 SHA256이 일치함을 확인했고, 9쪽 PDF의 기여 문구·AI 표·GitHub 절이 잘리지 않는지 확인했다. 본인 기여/AI 공개 항목 B-2는 완료이며, 팀 전체 AI 확인·서식 최종화 T-5는 부분 완료로 유지한다.
+2026-11-28 Google Drive 데스크톱 동기화 파일에 준비한 네 곳의 수정을 반영했다. 같은 파일 ID의 클라우드 DOCX를 다시 내려받아 수정본과 SHA256이 일치함을 확인했고, 9쪽 PDF의 기여 문구·AI 표·GitHub 절이 잘리지 않는지 확인했다.
