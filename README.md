@@ -8,7 +8,7 @@ SCE331 Data Mining 팀 프로젝트 (주제 1-A Movie Recommendation)
 
 저장소: [https://github.com/kowoohyeon/datamining_team15](https://github.com/kowoohyeon/datamining_team15)
 
-2026-11-28(KST)에 공유 Drive 업데이트를 반영했다. `Team15_Report.pdf`는 최신 `merged/Team15_Report.docx`의 내용을 Google 문서 PDF 내보내기로 가져온 9쪽 파일이다. 보고서 원문을 직접 수정하지 않았다. 팀 번호·이름·학번·GitHub URL이 반영됐으며, 최종 commit hash와 일부 담당·기여·AI 공개의 최종화는 남아 있다. `Z_final_submission/`은 수집 시점에 비어 있다.
+2026-11-28(KST)에 공유 Drive 업데이트와 고우현의 실행 파일을 반영했다. 최신 공유 `merged/Team15_Report.docx`에서 고우현 기여·보고서 공동 작업 표기·파트 B AI 행·저장소 구성 AI 행을 수정하고 클라우드 재다운로드로 반영을 확인했다. `Team15_Report.pdf`는 수정된 공유 DOCX를 Google 문서에서 내보낸 9쪽 PDF이다. 다른 본문·그림·참고문헌과 다른 팀원의 AI 행은 보존했다. 최종 hash·발표 분담 표기·팀 전체 서식 최종 검토는 남아 있다. `Z_final_submission/`은 앞선 수집 시점에 비어 있었다.
 
 2026-11-28 고우현이 제공한 k-means 실행 notebook·outputs·results를 대조하여 설정부터 CSV 복사까지 9개 코드 셀의 순차 실행, 오류 없음, 5-fold PASS를 확인했다. 고우현은 새 Colab 창에서 안내대로 실행했다고 답했다. 백엔드 초기화 여부는 파일만으로 독립 확인하지 않는다. 나머지 네 notebook의 경로 변경본 전체 실행·사람의 검토는 아직 확인되지 않았다. 파일 이동과 경로 수정은 실험 방법·파라미터 변경을 포함하지 않는다. 원본 출처·hash·변경 범위는 `eval_out/repository_import_manifest.json`에 기록한다.
 
@@ -199,6 +199,6 @@ python common_eval.py --data ml-100k --results results --out eval_out
 | 공통 | Anthropic Claude (사용자 표기 Claude Fable 5.2, Claude Opus 5.5), 2026-11-14–22 | 주제·알고리즘 검토, 작업 가이드, 공통 채점 코드, 보고서 통합·README | `common_eval.py`, `notebooks/04_evaluate.ipynb`, 보고서·README | 공유 보고서는 채점 독립 재실행과 초안·CSV 수치 대조 및 팀원 검토를 기록한다. |
 | 저장소 구성 (고우현) | OpenAI Codex (사용자 제공 모델 표기 GPT-6.1 SOL; 정확한 배포 ID·빌드 미확인), 2026-11-22 및 28 | 공유 파일 취합·버전 기록, 경로 정비, CSV 복사 셀, README·작업 목록 정비, 공통 채점 로컬 재검사, 11월 28일 Drive 업데이트 대조·DOCX의 PDF 내보내기·CF 분석 셀 대조·k-means 재실행 파일 반영·보고서 본인 기여/AI 공개 정비 | `notebooks/` 설정 셀·복사 셀·안내, README, 공동 보고서 DOCX 수정본의 본인 기여·AI 공개, 파일 배치, import manifest, `eval_out/kmeans_colab_verification_20261128.json` | Codex가 원본·대상 hash, notebook 형식·9개 기존 코드 셀과 새 출력 보존, CSV 중복본 일치와 기존 공통 채점 결과를 검사했다. k-means만 이번 사람 실행 파일을 확인했고 나머지 네 notebook의 사람 전체 재실행은 미확인이다. 보고서 최종화는 팀 공동 작업으로 남는다. |
 
-현재 PDF는 2026-11-28에 확인한 공유 DOCX의 내용을 PDF로 내보낸 것이다. 저장소 구성의 추가 AI 사용과 검증 주체 구분, 최종 경로·팀 정보·commit은 제출 PDF에도 반영해야 한다. k-means의 이번 실행 확인을 다른 팀 notebook의 재실행이나 팀 보고서 최종 승인으로 확대하지 않는다. AI 출력을 사실의 근거로 인용하지 않으며 제출 책임은 팀에 있다.
+현재 PDF는 2026-11-28에 고우현의 기여·AI 공개를 반영한 공유 DOCX에서 내보낸 것이다. 저장소 구성의 AI 사용과 사람/Codex의 검증 구분은 README와 맞췄다. 최종 commit hash·발표 분담과 팀 전체 최종 서식 확인은 남아 있다. k-means의 이번 실행 확인을 다른 팀 notebook의 재실행이나 팀 보고서 최종 승인으로 확대하지 않는다. AI 출력을 사실의 근거로 인용하지 않으며 제출 책임은 팀에 있다.
 
-2026-11-28에 최신 공유 DOCX를 기준으로 고우현의 기여·파트 B AI 행과 저장소 구성 AI 행을 반영한 로컬 DOCX 수정본을 마련했다. 다른 본문·그림·참고문헌과 다른 팀원의 AI 행은 보존했다. 공유 Drive 원본과 현재 저장소 PDF에는 아직 이 수정본을 반영하지 않았으므로 B-2·T-5를 완료로 표시하지 않는다.
+2026-11-28 Google Drive 데스크톱 동기화 파일에 준비한 네 곳의 수정을 반영했다. 같은 파일 ID의 클라우드 DOCX를 다시 내려받아 수정본과 SHA256이 일치함을 확인했고, 9쪽 PDF의 기여 문구·AI 표·GitHub 절이 잘리지 않는지 확인했다. 본인 기여/AI 공개 항목 B-2는 완료이며, 팀 전체 AI 확인·서식 최종화 T-5는 부분 완료로 유지한다.

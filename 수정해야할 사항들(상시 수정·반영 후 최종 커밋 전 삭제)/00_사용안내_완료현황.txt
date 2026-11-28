@@ -27,7 +27,7 @@ HEAD와 origin/main이 같은 것을 확인한 뒤 아래 상태를 갱신했다
 [대기] A-2 이성호: 현재 CF 경로·CSV 복사 셀까지 새 Colab 전체 실행 확인
 [대기] A-3 이성호: 본인 설명·기여·AI 공개와 CF 재실행 결과 확인
 [완료] B-1 고우현: 11월 28일 실행 notebook·outputs·results를 받아 설정/복사 셀 포함 순차 실행·5-fold PASS·hash/CSV 일치 확인. 새 Colab 창 실행은 사용자 진술로 기록
-[부분 완료] B-2 고우현: README·실행 검증 기록 및 최신 공유 원본 기반 기여/AI 반영 로컬 DOCX·복붙 TXT 준비 완료. 공유 Drive 원본·PDF 반영과 공동 확인은 남음.  본인 k-means·Git AI 내역을 팀 공동 보고서에 제공하고 반영 확인
+[완료] B-2 고우현: 본인 기여·AI 공개 네 곳을 공유 DOCX에 반영하고 클라우드 hash 확인. 최신 PDF와 README 일치 확인
 [부분 완료] B-3 고우현: 저장소 구조·최신 공유 파일·README 반영은 됨. 팀의 최종 실행 묶음과 최종 PDF 취합은 계속 관리
 [대기] B-4 고우현: 팀 최종 확인 후 임시 폴더 삭제·마지막 Git commit·전체 hash 전달
 [대기] C-1 양기찬: 현재 Apriori 경로·CSV 복사 셀까지 새 Colab 전체 실행 확인
@@ -59,3 +59,6 @@ HEAD와 origin/main이 같은 것을 확인한 뒤 아래 상태를 갱신했다
 
 11월 28일 k-means 후속 실행 반영
 기준 산출물 dfafeac 이후의 사용자 제공 실행 묶음을 추가 반영했다. 현재 실행 근거는 eval_out/kmeans_colab_verification_20261128.json이며 B-1을 완료, B-2를 부분 완료로 갱신한다. 다른 팀원·공통 notebook과 팀 보고서의 완료 상태를 대신 변경하지 않는다.
+
+11월 28일 공유 보고서 후속 반영 완료
+B-2는 공유 DOCX의 네 곳 수정·클라우드 재다운로드 hash·최신 PDF/README 대조까지 완료했다. 팀 전체 보고서 승인·다른 notebook 실행·최종 서식·hash는 별도이며 기존 공동 작업 상태를 유지한다.

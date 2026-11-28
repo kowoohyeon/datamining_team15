@@ -625,9 +625,9 @@
     {
       "source": "merged/Team15_Report.docx",
       "target": "Team15_Report.pdf",
-      "source_sha256": "3c33b518677a55313179c142b571812044fd0e468028e42cc3fc0f54c88571cd",
-      "target_sha256": "2ab3eee392f34c1cb9c2df21b09345ce899294d88242c7c890ded76da07f00f6",
-      "transformation": "Google Docs PDF export of current shared DOCX; original content not edited"
+      "source_sha256": "2e9d062e1f202a1275a2c4323cb61a9e11f64b0fe236438d05c2c241d087c0dc",
+      "target_sha256": "5d851f9d0af4e4dc7733a53a5b0e92d3349718e0f9cda5e65f61fd18aab25687",
+      "transformation": "Google Docs PDF export after authorized own contribution/AI scoped revision of shared DOCX; other content preserved"
     },
     {
       "source": "A_cf/outputs/fig_cf_k.png",
@@ -1047,8 +1047,8 @@
       "source": "merged/README.md",
       "target": "README.md",
       "source_sha256": "ea06b248c4dbddf1b4fe883821cf637eb27fedbe6b7045bc87e90fdd712622f9",
-      "target_sha256": "c35676407aefe4efec9a4a622fb159dd7c5e19decb2cc4de656306aeee05da30",
-      "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure; updated November 28 k-means run verification, Colab preparation and AI disclosure; aligned own disclosure with local report DOCX revision"
+      "target_sha256": "877fb94f8cb0ca08b00773a63a6586fff7d72e90715de7faab0af6dda8f71abc",
+      "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure; updated November 28 k-means run verification, Colab preparation and AI disclosure; aligned own disclosure with local report DOCX revision; shared report update and cloud verification status reflected"
     },
     {
       "source": "merged/eval_out/tab_cf_rec_analysis.csv",
@@ -1059,7 +1059,7 @@
     }
   ],
   "excluded": "MovieLens originals/zip, coursework originals, presentation files and Python caches",
-  "report_status": "9-page Google Docs PDF export of current shared Team15_Report.docx; final hash and disclosure finalization pending",
+  "report_status": "9-page export of shared DOCX after own contribution/AI update; final hash/presentation allocation/whole-team format and approval pending",
   "notebook_status": "k-means supplied full execution and CSV copy verified on 2026-11-28; user reports a new Colab window; other four repository notebooks full human reexecution remains pending",
   "local_common_evaluation_verification": {
     "date_kst": "2026-11-22",
@@ -1244,6 +1244,26 @@
         }
       ],
       "verification": "eval_out/kmeans_colab_verification_20261128.json"
+    },
+    {
+      "date_kst": "2026-11-28",
+      "event": "shared report own contribution/AI update verified from cloud and PDF refreshed",
+      "previous_import_entries": [
+        {
+          "source": "merged/Team15_Report.docx",
+          "target": "Team15_Report.pdf",
+          "source_sha256": "3c33b518677a55313179c142b571812044fd0e468028e42cc3fc0f54c88571cd",
+          "target_sha256": "2ab3eee392f34c1cb9c2df21b09345ce899294d88242c7c890ded76da07f00f6",
+          "transformation": "Google Docs PDF export of current shared DOCX; original content not edited"
+        },
+        {
+          "source": "merged/README.md",
+          "target": "README.md",
+          "source_sha256": "ea06b248c4dbddf1b4fe883821cf637eb27fedbe6b7045bc87e90fdd712622f9",
+          "target_sha256": "c35676407aefe4efec9a4a622fb159dd7c5e19decb2cc4de656306aeee05da30",
+          "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure; updated November 28 k-means run verification, Colab preparation and AI disclosure; aligned own disclosure with local report DOCX revision"
+        }
+      ]
     }
   ],
   "kmeans_colab_reexecution": {
@@ -1266,9 +1286,26 @@
     "local_docx_name": "Team15_Report_고우현기여_AI반영_20261128.docx",
     "docx_sha256": "2e9d062e1f202a1275a2c4323cb61a9e11f64b0fe236438d05c2c241d087c0dc",
     "scope": "own contribution, known shared report responsibility, own AI row and new own Git AI row only",
-    "shared_Drive_updated": false,
-    "repository_PDF_updated": false,
-    "rendered_PDF_review": "not completed; local Word export did not respond",
-    "human_final_review": "pending"
+    "shared_Drive_updated": true,
+    "repository_PDF_updated": true,
+    "rendered_PDF_review": "9 pages; normalized contribution/AI text checks and visual pages 8/9 PASS; whole-team final format certification pending",
+    "human_final_review": "pending",
+    "cloud_DOCX_sha256": "2e9d062e1f202a1275a2c4323cb61a9e11f64b0fe236438d05c2c241d087c0dc",
+    "shared_file_id": "13hsDoaY6cAMCXl6nraDLYhTChD-76p9o",
+    "pdf_sha256": "5d851f9d0af4e4dc7733a53a5b0e92d3349718e0f9cda5e65f61fd18aab25687",
+    "report_actor": "OpenAI Codex through user-connected Google Drive desktop sync",
+    "other_body_elements_preserved": 119,
+    "other_AI_rows_and_DOCX_parts_preserved": true
+  },
+  "latest_report_cloud_verification": {
+    "date_kst": "2026-11-28",
+    "file_id": "13hsDoaY6cAMCXl6nraDLYhTChD-76p9o",
+    "cloud_DOCX_sha256": "2e9d062e1f202a1275a2c4323cb61a9e11f64b0fe236438d05c2c241d087c0dc",
+    "exported_PDF_sha256": "5d851f9d0af4e4dc7733a53a5b0e92d3349718e0f9cda5e65f61fd18aab25687",
+    "PDF_pages": 9,
+    "other_body_elements_preserved": 119,
+    "all_own_AI_fields_in_PDF_and_README": true,
+    "scope": "four authorized contribution/AI changes; other source_items retain original Drive snapshot provenance",
+    "human_team_final_review": "PENDING"
   }
 }
