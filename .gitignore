@@ -1,3 +1,5 @@
-# MovieLens 원본 데이터와 압축파일 제외
-**/ml-100k/
-**/ml-100k.zip
+# MovieLens data is not redistributed (see README "Data")
+ml-100k/
+ml-100k.zip
+__pycache__/
+.ipynb_checkpoints/
