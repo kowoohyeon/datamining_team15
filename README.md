@@ -2,15 +2,15 @@
 
 SCE331 Data Mining 팀 프로젝트 (주제 1-A Movie Recommendation)
 
-- **팀:** 15  
-- **팀원:** 이성호 (202220698) – 파트 A Item-based CF / 고우현 (202020788) – 파트 B k-means / 양기찬 (202220782) – 파트 C Apriori  
+- **팀:** 15
+- **팀원:** 이성호 (202220698) – 파트 A Item-based CF / 고우현 (202020788) – 파트 B k-means / 양기찬 (202220782) – 파트 C Apriori
 - **보고서:** `Team15_Report.pdf` (제출 commit: `[전체 commit hash]`)
 
 저장소: [https://github.com/kowoohyeon/datamining_team15](https://github.com/kowoohyeon/datamining_team15)
 
 2026-11-28(KST)에 공유 Drive 업데이트를 반영했다. `Team15_Report.pdf`는 최신 `merged/Team15_Report.docx`의 내용을 Google 문서 PDF 내보내기로 가져온 9쪽 파일이다. 보고서 원문을 직접 수정하지 않았다. 팀 번호·이름·학번·GitHub URL이 반영됐으며, 최종 commit hash와 일부 담당·기여·AI 공개의 최종화는 남아 있다. `Z_final_submission/`은 수집 시점에 비어 있다.
 
-경로를 정비한 notebook의 새 Colab 전체 실행·사람의 검토는 아직 확인되지 않았다. 파일 이동과 경로 수정은 실험 방법·파라미터 변경을 포함하지 않는다. 원본 출처·hash·변경 범위는 `eval_out/repository_import_manifest.json`에 기록한다.
+2026-11-28 고우현이 제공한 k-means 실행 notebook·outputs·results를 대조하여 설정부터 CSV 복사까지 9개 코드 셀의 순차 실행, 오류 없음, 5-fold PASS를 확인했다. 고우현은 새 Colab 창에서 안내대로 실행했다고 답했다. 백엔드 초기화 여부는 파일만으로 독립 확인하지 않는다. 나머지 네 notebook의 경로 변경본 전체 실행·사람의 검토는 아직 확인되지 않았다. 파일 이동과 경로 수정은 실험 방법·파라미터 변경을 포함하지 않는다. 원본 출처·hash·변경 범위는 `eval_out/repository_import_manifest.json`에 기록한다.
 
 ## Overview
 
@@ -44,7 +44,7 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 │  ├─ data_overview/           # fig_data_*.png, tab_data_*.csv
 │  ├─ cf/                      # recs_cf.csv, preds_cf.csv, fig_cf_k.png, tab_cf_*.csv
 │  ├─ kmeans/                  # recs_kmeans.csv, preds_kmeans.csv, fig_kmeans_*.png, tab_kmeans_*.csv, run_manifest.json
-│  └─ apriori/                 # recs_apriori.csv, fig_apriori_support.png, tab_apriori_*.csv 
+│  └─ apriori/                 # recs_apriori.csv, fig_apriori_support.png, tab_apriori_*.csv
 ├─ results/                    # 채점 입력: recs_*.csv, preds_*.csv (세 파트 + baseline)
 └─ eval_out/                   # 채점 결과: tab_final_*.csv, tab_coldstart.csv, fig_final_*.png, fig_coldstart.png
 ```
@@ -55,9 +55,9 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 
 ## Environment
 
-- Google Colab 기본 런타임 (CPU), Python 3.13.18  
-- 라이브러리 버전은 `requirements.txt`에 고정했다: numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, mlxtend 0.23.4, matplotlib 3.10.0  
-- 다른 환경에서 실행할 때: `pip install -r requirements.txt`  
+- Google Colab 기본 런타임 (CPU), Python 3.13.18
+- 라이브러리 버전은 `requirements.txt`에 고정했다: numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, mlxtend 0.23.4, matplotlib 3.10.0
+- 다른 환경에서 실행할 때: `pip install -r requirements.txt`
 - 모든 난수(validation 추출, k-means 초기화)의 seed는 42이다.
 
 
@@ -65,8 +65,8 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 
 ## Data
 
-- **출처:** GroupLens Research, University of Minnesota, "MovieLens 100K Dataset" — [https\://grouplens.org/datasets/movielens/100k/](https://grouplens.org/datasets/movielens/100k/)  
-- **내려받은 파일:** [https\://files.grouplens.org/datasets/movielens/ml-100k.zip](https://files.grouplens.org/datasets/movielens/ml-100k.zip) (접근일 2026-11-21)  
+- **출처:** GroupLens Research, University of Minnesota, "MovieLens 100K Dataset" — [https\://grouplens.org/datasets/movielens/100k/](https://grouplens.org/datasets/movielens/100k/)
+- **내려받은 파일:** [https\://files.grouplens.org/datasets/movielens/ml-100k.zip](https://files.grouplens.org/datasets/movielens/ml-100k.zip) (접근일 2026-11-21)
 - **획득 방법:** notebook의 데이터 획득 셀에서 공식 ZIP을 내려받는다. 저장소 준비와 실행 환경 설치는 아래 Colab 절차를 따른다.
 
 ```sh
@@ -74,13 +74,13 @@ wget -q https://files.grouplens.org/datasets/movielens/ml-100k.zip
 unzip -q -o ml-100k.zip
 ```
 
-- **사용 파일:** `u1.base`–`u5.base`(train), `u1.test`–`u5.test`(test), `u.data`, `u.item`, `u.user`, `u.genre`  
+- **사용 파일:** `u1.base`–`u5.base`(train), `u1.test`–`u5.test`(test), `u.data`, `u.item`, `u.user`, `u.genre`
 - **인용:** F. M. Harper and J. A. Konstan, "The MovieLens datasets: History and context," ACM TiiS, vol. 5, no. 4, art. 19, 2015\.
 
 ## Preprocessing (요약)
 
-- 결측치, 중복 평점, 범위 밖 평점이 없어 cleaning은 하지 않았다.  
-- 분할은 제공된 5-fold 파일을 그대로 쓴다. 학습과 모든 변환은 각 fold의 train으로만 한다.  
+- 결측치, 중복 평점, 범위 밖 평점이 없어 cleaning은 하지 않았다.
+- 분할은 제공된 5-fold 파일을 그대로 쓴다. 학습과 모든 변환은 각 fold의 train으로만 한다.
 - 공통 validation: `u1.base`를 가공 없이 읽은 직후 아래 두 줄로 만든다 (8,003개, 942명).
 
 ```py
@@ -96,6 +96,18 @@ sub_train = train.drop(valid.index)
 
 GitHub에 로그인한 상태에서 이 비공개 저장소의 **Code → Download ZIP**으로 현재 버전을 내려받는다. 저장소 ZIP만 사용하고 원본 MovieLens 데이터 ZIP과 구분한다.
 
+11월 28일 k-means 실행은 저장소 ZIP을 Colab 왼쪽 파일 패널의 `/content/`에 업로드한 뒤 아래 준비 셀을 실행했다. 준비는 별도 notebook/셀에서 수행하며, 저장소의 k-means 분석 notebook에는 ZIP 해제·설치 셀을 포함하지 않는다.
+
+```python
+from zipfile import ZipFile
+with ZipFile("/content/datamining_team15-main.zip") as archive:
+    archive.extractall("/content")
+%cd /content/datamining_team15-main
+%pip install -r requirements.txt
+```
+
+아래는 Drive 폴더를 사용하는 준비 방법이다. 위 방법으로 준비했다면 이 Drive 연결·해제 단계는 생략한다.
+
 Google Drive의 내 드라이브에 저장소 ZIP을 업로드하고, Colab 준비용 셀에서 아래 코드를 실행해 한 번 해제한다. 기본 branch가 main인 ZIP 이름과 경로를 사용한다.
 
 ```python
@@ -108,7 +120,7 @@ with ZipFile(workspace / 'datamining_team15-main.zip') as archive:
     archive.extractall(workspace)
 ```
 
-각 notebook의 새 Colab 런타임에서 **모두 실행 전** 아래 준비 셀을 실행한다. 위 ZIP 해제는 최초 한 번만 수행하고, 이후 같은 Drive 폴더를 재사용한다.
+Drive 방법을 선택한 경우 각 notebook의 새 Colab 런타임에서 **모두 실행 전** 아래 준비 셀을 실행한다. 위 ZIP 해제는 최초 한 번만 수행하고, 이후 같은 Drive 폴더를 재사용한다.
 
 ```python
 from google.colab import drive
@@ -141,11 +153,13 @@ python common_eval.py --data ml-100k --results results --out eval_out
 
 재실행 전 저장된 결과와 원본 hash는 `eval_out/repository_import_manifest.json`의 수집 기록으로 대조한다. `outputs/data_overview/fig_pipeline_ko.png`는 공통 폴더에서 제공된 pipeline 그림이며, data_overview notebook이 생성한 그림으로 표시하지 않는다.
 
+11월 28일 k-means의 입력 파일 13개와 기록된 출력 10개의 SHA256을 검사했다. `outputs/kmeans/`와 `results/`의 추천 38,310행·예측 100,000행은 서로 같고 이전 결과와도 바이트가 같다. K=2, 군집 표·profile·그림은 그대로이며 실행 시각과 시간 열만 갱신됐다. 기존 공통 성능 표·그림은 입력 CSV가 같으므로 이번 반영에서 다시 계산하지 않았다. 실행 검증 범위는 `eval_out/kmeans_colab_verification_20261128.json`을 따른다.
+
 ## Evaluation
 
-- **Top-10 지표:** Precision@10, Recall@10, NDCG@10. 정답은 test에서 4점 이상 준 영화이며, 정답이 1편 이상인 사용자만 평균한다.  
-- **평점 예측 지표:** RMSE, MAE (test의 모든 평점).  
-- 모든 지표는 fold별로 계산해 5개 fold의 평균 ± 표준편차로 보고한다. 해당하지 않는 지표는 N/A이다.  
+- **Top-10 지표:** Precision@10, Recall@10, NDCG@10. 정답은 test에서 4점 이상 준 영화이며, 정답이 1편 이상인 사용자만 평균한다.
+- **평점 예측 지표:** RMSE, MAE (test의 모든 평점).
+- 모든 지표는 fold별로 계산해 5개 fold의 평균 ± 표준편차로 보고한다. 해당하지 않는 지표는 N/A이다.
 - **Cold start 분석:** test 사용자를 train 평점 수로 3등분해 그룹별 Precision@10을 비교한다.
 
 2026-11-22(KST)에 Codex가 제공된 공통 채점 모듈과 CSV로 로컬 strict 검사를 수행했다. baseline을 재생성하고 결과 CSV 8개·최종 표 CSV 4개를 비교해 1e-12 허용 오차 안에서 일치함을 확인했다. 이는 제공된 CSV의 공통 평가 재검사이며, 경로 수정본 notebook 전체를 사람이 새 Colab에서 재실행한 검증을 대신하지 않는다.
@@ -161,16 +175,16 @@ python common_eval.py --data ml-100k --results results --out eval_out
 | k-means | 0.059 ± 0.014 | 0.037 ± 0.004 | 0.063 ± 0.012 | 1.034 ± 0.008 | 0.824 ± 0.008 |
 | Apriori | **0.222 ± 0.050** | **0.178 ± 0.015** | **0.287 ± 0.044** | N/A | N/A |
 
-- 평점 예측은 Item-based CF가, Top-10 추천은 Apriori가 가장 좋았다. Apriori만 인기도 baseline을 다섯 fold 모두에서 넘었다.  
-- 최신 보고서 5.2절과 `eval_out/tab_cf_rec_analysis.csv`는 CF 추천의 약 65–85%가 train 평점이 모두 5점이어서 중심화 벡터가 0이고, 유사도 이웃 없이 영화 평균 5점으로 예측된 영화임을 설명한다. 단순히 평점 수가 적다는 설명에서 원인을 더 구체화했다.  
+- 평점 예측은 Item-based CF가, Top-10 추천은 Apriori가 가장 좋았다. Apriori만 인기도 baseline을 다섯 fold 모두에서 넘었다.
+- 최신 보고서 5.2절과 `eval_out/tab_cf_rec_analysis.csv`는 CF 추천의 약 65–85%가 train 평점이 모두 5점이어서 중심화 벡터가 0이고, 유사도 이웃 없이 영화 평균 5점으로 예측된 영화임을 설명한다. 단순히 평점 수가 적다는 설명에서 원인을 더 구체화했다.
 - 표와 그림: `eval_out/tab_final_report.csv`, `eval_out/fig_final_ranking.png`, `eval_out/fig_final_rmse.png`, `eval_out/fig_coldstart.png`
 
 ## References and external code
 
-- 데이터: GroupLens MovieLens 100K \[위 Data 절\], Harper & Konstan (2015)  
-- 수업 슬라이드: S. Lee, SCE331 Data Mining (DM\_03 Association Rules, DM\_05 Clustering, DM\_09 Recommender Systems), Ajou University, 2026  
-- 라이브러리: scikit-learn `KMeans`, `silhouette_score` (k-means), mlxtend `apriori`, `association_rules` (Apriori; S. Raschka, JOSS 2018), NumPy, pandas, Matplotlib  
-- Item-based CF의 유사도·예측·추천, k-means의 장르 벡터·그룹 추천, Apriori의 추천기와 선택 규칙, 공통 채점 코드는 팀이 작성했다(AI 도움, 아래 참고). 외부 repository에서 복사한 코드는 없다.  
+- 데이터: GroupLens MovieLens 100K \[위 Data 절\], Harper & Konstan (2015)
+- 수업 슬라이드: S. Lee, SCE331 Data Mining (DM\_03 Association Rules, DM\_05 Clustering, DM\_09 Recommender Systems), Ajou University, 2026
+- 라이브러리: scikit-learn `KMeans`, `silhouette_score` (k-means), mlxtend `apriori`, `association_rules` (Apriori; S. Raschka, JOSS 2018), NumPy, pandas, Matplotlib
+- Item-based CF의 유사도·예측·추천, k-means의 장르 벡터·그룹 추천, Apriori의 추천기와 선택 규칙, 공통 채점 코드는 팀이 작성했다(AI 도움, 아래 참고). 외부 repository에서 복사한 코드는 없다.
 - 전체 참고문헌은 보고서의 References에 있다.
 
 ## AI-use statement
@@ -180,9 +194,9 @@ python common_eval.py --data ml-100k --results results --out eval_out
 | 사용자 | 도구·모델, 기간 | 도움받은 작업 | 영향 받은 파일·섹션 | 검증·수정 방법 |
 | :---- | :---- | :---- | :---- | :---- |
 | 파트 A (이성호) | OpenAI ChatGPT (사용자 표기 GPT-6), 2026-11-14–21 | 요구사항 정리, CF 구현 초안, 점검 코드, 보고서 초안·교정 | `notebooks/01_cf.ipynb`, 보고서 3.1·5.2 | 공유 보고서는 Colab 실행·CSV PASS·보고서 수치 대조를 기록한다. |
-| 파트 B (고우현) | OpenAI Codex (모델 표기 GPT-6.1 SOL, 사용자 제공 정보; 정확한 배포 ID·빌드 미확인), 2026-11-19–22 | 명세 분석, k-means 설계·코드·개인 보고서·README 작성, 출처·실행물 검토, 코드 학습 문답 | `notebooks/02_kmeans.ipynb`, `outputs/kmeans/`, 개인 초안, 보고서 본인 파트·AI 공개 | 고우현은 기존 새 Colab 세션 전체 실행·결과 보관 및 15개 실제 문답에 참여했다. Codex는 원자료·hash·저장 CSV·가상 경계 사례를 검사했다. 전체 코드 숙달·독립 작성·직접 수정 완료로 확대하지 않는다. |
+| 파트 B (고우현) | OpenAI Codex (모델 표기 GPT-6.1 SOL, 사용자 제공 정보; 정확한 배포 ID·빌드 미확인), 2026-11-19–22 및 28 | 명세 분석, k-means 설계·코드·개인 보고서·README 작성, 출처·실행물 검토, 코드 학습 문답, 11월 28일 Colab 준비·실행물 검증 지원 | `notebooks/02_kmeans.ipynb`, `outputs/kmeans/`, `results/recs_kmeans.csv`, `results/preds_kmeans.csv`, 개인 초안, 보고서 본인 파트·AI 공개 | 고우현은 Colab 실행·결과 보관과 15개 실제 문답에 참여했고, 11월 28일 새 Colab 창에서 안내대로 실행했다고 답했다. Codex는 9개 코드 셀의 실행 출력, 원자료·입출력 hash·CSV 및 기존 가상 경계 사례를 검사했다. 백엔드 초기화의 독립 확인·전체 코드 숙달·독립 작성을 주장하지 않는다. |
 | 파트 C (양기찬) | Anthropic Claude (사용자 표기 Claude Opus 5.5), 2026-11-14–21 | Apriori 초안, 선택 규칙·interest 실험 제안, 초안 수정, 참고문헌 서지 | `notebooks/03_apriori.ipynb`, 보고서 3.3·5.4 | 공유 보고서는 Colab 전체 실행·assert·출력 수치·서지 확인을 기록한다. |
 | 공통 | Anthropic Claude (사용자 표기 Claude Fable 5.2, Claude Opus 5.5), 2026-11-14–22 | 주제·알고리즘 검토, 작업 가이드, 공통 채점 코드, 보고서 통합·README | `common_eval.py`, `notebooks/04_evaluate.ipynb`, 보고서·README | 공유 보고서는 채점 독립 재실행과 초안·CSV 수치 대조 및 팀원 검토를 기록한다. |
-| 저장소 구성 (고우현) | OpenAI Codex (사용자 제공 모델 표기 GPT-6.1 SOL; 정확한 배포 ID·빌드 미확인), 2026-11-22 및 28 | 공유 파일 취합·버전 기록, 경로 정비, CSV 복사 셀, README·작업 목록 정비, 공통 채점 로컬 재검사, 11월 28일 업데이트 대조·DOCX의 PDF 내보내기·추가 CF 분석 셀 대조 | `notebooks/` 설정 셀·복사 셀·안내, README, 파일 배치, import manifest | Codex가 원본·대상 hash, notebook 형식·경로, CSV 중복본 일치와 공통 채점 결과를 검사한다. 기존 실험 CSV·그림·공통 채점 코드는 보존한다. 변경된 notebook의 새 Colab 전체 실행·사람의 최종 검토는 미확인이다. |
+| 저장소 구성 (고우현) | OpenAI Codex (사용자 제공 모델 표기 GPT-6.1 SOL; 정확한 배포 ID·빌드 미확인), 2026-11-22 및 28 | 공유 파일 취합·버전 기록, 경로 정비, CSV 복사 셀, README·작업 목록 정비, 공통 채점 로컬 재검사, 11월 28일 Drive 업데이트 대조·DOCX의 PDF 내보내기·CF 분석 셀 대조·k-means 재실행 파일 반영 | `notebooks/` 설정 셀·복사 셀·안내, README, 파일 배치, import manifest, `eval_out/kmeans_colab_verification_20261128.json` | Codex가 원본·대상 hash, notebook 형식·9개 기존 코드 셀과 새 출력 보존, CSV 중복본 일치와 기존 공통 채점 결과를 검사했다. k-means만 이번 사람 실행 파일을 확인했고 나머지 네 notebook의 사람 전체 재실행은 미확인이다. 보고서 최종화는 팀 공동 작업으로 남는다. |
 
-현재 PDF는 2026-11-28에 확인한 공유 DOCX의 내용을 PDF로 내보낸 것이다. 저장소 구성의 추가 AI 사용과 검증 주체 구분, 최종 경로·팀 정보·commit은 제출 PDF에도 반영해야 한다. 새로운 팀 실험이나 사람의 실행·검토를 수행한 것으로 기록하지 않는다. AI 출력을 사실의 근거로 인용하지 않으며 제출 책임은 팀에 있다.
+현재 PDF는 2026-11-28에 확인한 공유 DOCX의 내용을 PDF로 내보낸 것이다. 저장소 구성의 추가 AI 사용과 검증 주체 구분, 최종 경로·팀 정보·commit은 제출 PDF에도 반영해야 한다. k-means의 이번 실행 확인을 다른 팀 notebook의 재실행이나 팀 보고서 최종 승인으로 확대하지 않는다. AI 출력을 사실의 근거로 인용하지 않으며 제출 책임은 팀에 있다.

@@ -1,5 +1,5 @@
 {
-  "executed_at_kst": "2026-11-19T05:25:35.619337+09:00",
+  "executed_at_kst": "2026-11-28T13:19:39.922224+09:00",
   "execution_environment": "Google Colab",
   "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
   "processor": "x86_64",
@@ -47,7 +47,7 @@
   "profile_fold": 1,
   "data_acquisition": {
     "source_url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
-    "acquired_at_kst": "2026-11-19T05:24:21.004677+09:00",
+    "acquired_at_kst": "2026-11-28T13:19:17.098316+09:00",
     "acquisition_kind": "download",
     "archive_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
   },
@@ -66,9 +66,9 @@
     "u5.base": "a9574e59ce961eec2121627760b6e9b0974ce1637b3fe69ac32cb14a4bfab485",
     "u5.test": "351cc52e0d15b6c721466276fc24671d40936899e3d01fadeaf312915b8c5634"
   },
-  "tuning_seconds": 2.4046073919999458,
-  "five_fold_seconds": 6.7477271820000055,
-  "total_seconds_before_version_record": 75.29588694400002,
+  "tuning_seconds": 3.3743555469995954,
+  "five_fold_seconds": 14.79174302599995,
+  "total_seconds_before_version_record": 23.596936347999872,
   "csv_audit": [
     {
       "fold": 1,
@@ -113,9 +113,9 @@
     "recs_kmeans.csv": "664e3686af5dd4c3685f7fb9bbabfe972d770c5c599bda27ada9e3bc3b582128",
     "tab_kmeans_clusters.csv": "b25474245a307cbae81c9ade13f210dba2dc61101cb826557d3f3d5d5617fd62",
     "tab_kmeans_csv_audit.csv": "e87e153b6e97de8e71908c99f080b563ce24a13fc2c77ccd9e690396c39ac6ff",
-    "tab_kmeans_folds.csv": "0445ab8f9e85a2ffb3b5794bf8f228abf6230fb31a125343e8202abc3d8d9a77",
+    "tab_kmeans_folds.csv": "5c6e8e289fe2e3048833b7ea95939032b850b7a95c635a1afe491eca57e03de5",
     "tab_kmeans_genre_observers.csv": "d6ef08d116df90a0cdc8837177cb14e469188adaeea555feee57b48561072157",
     "tab_kmeans_profile.csv": "b0dd65b4488dd9dcab1af5ada9612b2d3eca6bd23d52fcccfcbfef104effee75",
-    "tab_kmeans_tuning.csv": "d886a8400effdc823a687eb83bc1f5f1f03373282e4aaa077cc65a874dd72ed8"
+    "tab_kmeans_tuning.csv": "a1c62eedb8259d9c1d7da31762eb15f5f4fa0455727e5ecfd445ffc9d6da8b51"
   }
 }
