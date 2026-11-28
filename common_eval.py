@@ -1,5 +1,5 @@
 """
-common_eval.py  -  MovieLens 100K 영화 추천 공통 평가 스크립트
+common_eval.py  -  SCE331 프로젝트 (MovieLens 100K 영화 추천) 공통 평가 스크립트
 
 세 파트(Item-based CF, k-means, Apriori)가 똑같이 쓰는 파일이다.
   1) 데이터 로딩 / validation 분리 / 결과 CSV 저장 함수  -> 각 파트 notebook 에서 import 해서 쓴다
@@ -8,6 +8,13 @@ common_eval.py  -  MovieLens 100K 영화 추천 공통 평가 스크립트
   4) cold start 분석: train 평점 개수 구간별 Precision@10
   5) 결과 파일 형식 검사
 
+[Colab 에서 쓰는 법]
+    import common_eval as ce
+    train, test = ce.load_fold("ml-100k", 1)            # fold 1
+    ...                                                  # 각자 알고리즘
+    ce.save_recs(recs_df, "outputs/recs_cf.csv")         # 열: fold,user,rank,item
+    ce.save_preds(preds_df, "outputs/preds_cf.csv")      # 열: fold,user,item,pred
+    ce.quick_check("ml-100k", "outputs")                 # 내 결과만 바로 채점
 
 [마지막에 한 번에 채점]
     !python common_eval.py --data ml-100k --results results --out eval_out
@@ -19,7 +26,7 @@ common_eval.py  -  MovieLens 100K 영화 추천 공통 평가 스크립트
   - 추천: test 에 나오는 모든 사용자에게 정확히 10편, train 에서 본 영화 제외
   - 추천 지표는 test 에 정답이 1개 이상 있는 사용자만 평균한다
 사용 라이브러리: pandas, numpy, matplotlib. 다른 곳의 코드를 가져다 쓰지 않았다.
-이 파일은 AI(Claude Opus 5.5)의 도움으로 작성했다. 
+이 파일은 AI(Claude)의 도움으로 작성했다. 보고서와 README 의 AI-use disclosure 에 적는다.
 """
 from __future__ import annotations
 
@@ -418,7 +425,7 @@ def evaluate_all(data_dir: str, results_dir: str, out_dir: str | None = None,
 
 
 def _report_table(summary: pd.DataFrame) -> pd.DataFrame:
-    """'평균 ± 표준편차' 표."""
+    """보고서에 바로 넣을 수 있는 '평균 ± 표준편차' 표."""
     labels = {"precision": "Precision@10", "recall": "Recall@10", "ndcg": "NDCG@10",
               "rmse": "RMSE", "mae": "MAE", "coverage": "Catalog coverage"}
     out = pd.DataFrame({"Method": summary["method"]})
@@ -483,7 +490,7 @@ def _plot_all(summary: pd.DataFrame, cold_summary: pd.DataFrame, out_dir: str):
 
 
 def quick_check(data_dir: str, results_dir: str):
-    """작업 중에 결과만 빠르게 채점해 본다 (파일 저장 없음)."""
+    """작업 중에 내 결과만 빠르게 채점해 본다 (파일 저장 없음)."""
     return evaluate_all(data_dir, results_dir, out_dir=None, strict=False, make_plots=False)[0]
 
 
