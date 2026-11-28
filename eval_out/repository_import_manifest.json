@@ -1047,8 +1047,8 @@
       "source": "merged/README.md",
       "target": "README.md",
       "source_sha256": "ea06b248c4dbddf1b4fe883821cf637eb27fedbe6b7045bc87e90fdd712622f9",
-      "target_sha256": "e43ff7f4680ea6316517f53e7f5c081b448a156d5d035ed408c199b35dfbc589",
-      "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure; updated November 28 k-means run verification, Colab preparation and AI disclosure"
+      "target_sha256": "c35676407aefe4efec9a4a622fb159dd7c5e19decb2cc4de656306aeee05da30",
+      "transformation": "repository URL/team number, paths, reproduction, provenance and AI disclosure; updated November 28 k-means run verification, Colab preparation and AI disclosure; aligned own disclosure with local report DOCX revision"
     },
     {
       "source": "merged/eval_out/tab_cf_rec_analysis.csv",
@@ -1253,5 +1253,22 @@
     "human_actor": "고우현",
     "verification_actor": "OpenAI Codex",
     "user_confirmation_verbatim": "새로운 코랩 창을 열어서 실행했어 너말대로"
+  },
+  "documentation_update_history": [
+    {
+      "date_kst": "2026-11-28",
+      "previous_readme_sha256": "e43ff7f4680ea6316517f53e7f5c081b448a156d5d035ed408c199b35dfbc589",
+      "change": "local scoped report contribution/AI disclosure draft and README disclosure alignment; current report PDF unchanged"
+    }
+  ],
+  "scoped_report_revision": {
+    "date_kst": "2026-11-28",
+    "local_docx_name": "Team15_Report_고우현기여_AI반영_20261128.docx",
+    "docx_sha256": "2e9d062e1f202a1275a2c4323cb61a9e11f64b0fe236438d05c2c241d087c0dc",
+    "scope": "own contribution, known shared report responsibility, own AI row and new own Git AI row only",
+    "shared_Drive_updated": false,
+    "repository_PDF_updated": false,
+    "rendered_PDF_review": "not completed; local Word export did not respond",
+    "human_final_review": "pending"
   }
 }
