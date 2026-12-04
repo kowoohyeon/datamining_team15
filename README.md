@@ -4,13 +4,9 @@ SCE331 Data Mining 팀 프로젝트 (주제 1-A Movie Recommendation)
 
 - **팀:** 15
 - **팀원:** 이성호 (202220698) – 파트 A Item-based CF / 고우현 (202020788) – 파트 B k-means / 양기찬 (202220782) – 파트 C Apriori
-- **보고서:** `Team15_Report.pdf`
+- **보고서:** LMS에 별도 제출 (`Team15_Report.pdf`)
 
 저장소: [https://github.com/kowoohyeon/datamining_team15](https://github.com/kowoohyeon/datamining_team15)
-
-2026-12-04(KST)에 공유 Drive의 [`Z_final_submission/Team15_Report_fixed2.docx`](https://drive.google.com/file/d/1nFJ__eZ4vzyhuqrSMvcyFjmD_OShzOUV/view)를 기준으로 README의 평가 설명·결과·기여·AI 사용 내역을 맞췄다. 저장소의 `Team15_Report.pdf`도 같은 fixed2 원본을 Google 문서에서 PDF로 내보낸 10쪽 파일로 교체했다.
-
-fixed2는 모든 notebook의 Colab CPU 실행과 담당자별 검증을 기록한다. 고우현은 2026-11-28 새 Colab 창에서 k-means를 다시 실행했고, Codex는 제공된 notebook·outputs·results에서 9개 코드 셀의 순차 실행·오류 없음·5-fold PASS를 확인했다. 고우현과 Codex가 나머지 네 notebook을 전체 재실행한 것으로 기록하지 않는다. 경로 정비로 실험 방법·파라미터를 바꾸지 않았다.
 
 ## Overview
 
@@ -34,7 +30,6 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 ├─ .gitattributes              # 원본 바이트·SHA256 보존
 ├─ README.md
 ├─ requirements.txt
-├─ Team15_Report.pdf
 ├─ common_eval.py              # 공통 채점 모듈 (baseline 생성, 형식 검사, 지표, cold start, 그림)
 ├─ notebooks/
 │  ├─ 00_data_overview.ipynb   # 데이터 획득, 기술통계, 분포 그림 (보고서 2장)
@@ -63,7 +58,7 @@ Baseline은 인기도 Top-10, 전체 평균 예측, 영화 평균 예측이다.
 - 모든 난수(validation 추출, k-means 초기화)의 seed는 42이다.
 
 
-위 환경은 fixed2 4.4절의 실행 환경이다. CF notebook의 버전 출력은 위 환경과 같지만, 보관된 `outputs/cf/tab_cf_environment.csv`는 Python 3.13.5·NumPy 2.3.5·Matplotlib 3.10.8의 별도 실행을 기록한다. 이번 README 수정은 해당 원본 실행 기록을 변경하지 않는다.
+위 환경은 보고서 4.4절의 실행 환경이다. CF notebook의 버전 출력은 위 환경과 같지만, 보관된 `outputs/cf/tab_cf_environment.csv`는 Python 3.13.5·NumPy 2.3.5·Matplotlib 3.10.8의 별도 실행을 기록한다.
 
 ## Data
 
@@ -96,42 +91,15 @@ sub_train = train.drop(valid.index)
 
 ### Colab에서 저장소 전체 준비
 
-GitHub에 로그인한 상태에서 이 비공개 저장소의 **Code → Download ZIP**으로 현재 버전을 내려받는다. 저장소 ZIP만 사용하고 원본 MovieLens 데이터 ZIP과 구분한다.
-
-11월 28일 k-means 실행은 저장소 ZIP을 Colab 왼쪽 파일 패널의 `/content/`에 업로드한 뒤 아래 준비 셀을 실행했다. 준비는 별도 notebook/셀에서 수행하며, 저장소의 k-means 분석 notebook에는 ZIP 해제·설치 셀을 포함하지 않는다.
+공개 저장소이므로 로그인 없이 받을 수 있다. Colab에서 notebook을 열고, 같은 런타임의 첫 셀에서 아래를 실행한 뒤 notebook을 처음부터 실행한다.
 
 ```python
-from zipfile import ZipFile
-with ZipFile("/content/datamining_team15-main.zip") as archive:
-    archive.extractall("/content")
-%cd /content/datamining_team15-main
+!git clone https://github.com/kowoohyeon/datamining_team15
+%cd /content/datamining_team15
 %pip install -r requirements.txt
 ```
 
-아래는 Drive 폴더를 사용하는 준비 방법이다. 위 방법으로 준비했다면 이 Drive 연결·해제 단계는 생략한다.
-
-Google Drive의 내 드라이브에 저장소 ZIP을 업로드하고, Colab 준비용 셀에서 아래 코드를 실행해 한 번 해제한다. 기본 branch가 main인 ZIP 이름과 경로를 사용한다.
-
-```python
-from google.colab import drive
-drive.mount('/content/drive')
-from pathlib import Path
-from zipfile import ZipFile
-workspace = Path('/content/drive/MyDrive')
-with ZipFile(workspace / 'datamining_team15-main.zip') as archive:
-    archive.extractall(workspace)
-```
-
-Drive 방법을 선택한 경우 각 notebook의 새 Colab 런타임에서 **모두 실행 전** 아래 준비 셀을 실행한다. 위 ZIP 해제는 최초 한 번만 수행하고, 이후 같은 Drive 폴더를 재사용한다.
-
-```python
-from google.colab import drive
-drive.mount('/content/drive')
-%cd /content/drive/MyDrive/datamining_team15-main
-%pip install -r requirements.txt
-```
-
-설치가 이미 import한 library를 바꿨다면 런타임을 다시 시작하고, Drive 연결·작업 폴더 이동 후 notebook을 처음부터 실행한다. 코드 수정 없이 기존 상태가 섞이지 않은 런타임으로 실행한다. 로컬 Jupyter에서는 저장소 폴더 안에서 notebook을 열면 같은 경로 설정을 사용한다.
+설치로 이미 import한 library가 바뀌었다면 런타임을 다시 시작한 뒤 `%cd /content/datamining_team15`부터 다시 실행한다. 로컬 Jupyter에서는 저장소 폴더 안에서 notebook을 열면 같은 경로 설정을 사용한다.
 
 ### 실행 순서와 저장 위치
 
@@ -151,11 +119,7 @@ python common_eval.py --data ml-100k --results results --out eval_out
 
 `04_evaluate.ipynb`에는 CF 추천 원인 분석 표를 생성하는 새 셀이 포함된다. `tab_cf_rec_analysis.csv` 재현에는 이 notebook의 추가 분석 셀을 실행한다. 위 명령줄 실행은 기존 공통 채점 표·그림을 생성하는 범위이다.
 
-2026-11-28 Codex는 제공된 추가 분석 셀의 입출력 경로만 로컬 검증 폴더로 연결해 실행했고, 5개 fold 분석값이 공유 CSV와 일치함을 확인했다. 새 Colab에서 사람이 notebook 전체를 실행한 것으로 기록하지 않는다.
-
 `outputs/data_overview/fig_pipeline_ko.png`는 공통 폴더에서 제공된 pipeline 그림이며, data_overview notebook이 생성한 그림으로 표시하지 않는다.
-
-11월 28일 k-means의 입력 파일 13개와 기록된 출력 10개의 SHA256을 검사했다. `outputs/kmeans/`와 `results/`의 추천 38,310행·예측 100,000행은 서로 같고 이전 결과와도 바이트가 같다. K=2, 군집 표·profile·그림은 그대로이며 실행 시각과 시간 열만 갱신됐다. 기존 공통 성능 표·그림은 입력 CSV가 같으므로 이번 반영에서 다시 계산하지 않았다.
 
 ## Evaluation
 
@@ -165,9 +129,7 @@ python common_eval.py --data ml-100k --results results --out eval_out
 - 모든 지표는 fold별로 계산해 5개 fold의 평균 ± 표준편차로 보고한다. 해당하지 않는 지표는 N/A이다.
 - **Cold start 분석:** 정답이 있는 test 사용자를 train 평점 수의 1/3·2/3 분위수로 나누어 그룹별 Precision@10을 비교한다. 완전히 새로운 사용자 실험은 아니다.
 
-파라미터는 fold 1 train에서 선택해 5-fold에 고정한다. CF는 validation RMSE, Apriori는 validation P@10·one-SE 원칙, k-means는 sub-train silhouette(SSE는 보조)을 쓴다. `u1.base`는 fold 2–5 test의 합집합이므로 파라미터 선택과 독립인 평가는 fold 1뿐이다. fixed2 4.3절의 fold 1에서도 P@10은 Apriori > 인기도 > k-means > CF, RMSE는 CF < 영화 평균 < k-means < 전체 평균으로 순위가 같았다.
-
-2026-11-22(KST)에 Codex가 제공된 공통 채점 모듈과 CSV로 로컬 strict 검사를 수행했다. baseline을 재생성하고 결과 CSV 8개·최종 표 CSV 4개를 비교해 1e-12 허용 오차 안에서 일치함을 확인했다. 이는 제공된 CSV의 공통 평가 재검사이며, 경로 수정본 notebook 전체를 사람이 새 Colab에서 재실행한 검증을 대신하지 않는다.
+파라미터는 fold 1 train에서 선택해 5-fold에 고정한다. CF는 validation RMSE, Apriori는 validation P@10·one-SE 원칙, k-means는 sub-train silhouette(SSE는 보조)을 쓴다. `u1.base`는 fold 2–5 test의 합집합이므로 파라미터 선택과 독립인 평가는 fold 1뿐이다. 보고서 4.3절의 fold 1에서도 P@10은 Apriori > 인기도 > k-means > CF, RMSE는 CF < 영화 평균 < k-means < 전체 평균으로 순위가 같았다.
 
 ## Main results (5-fold 평균 ± 표준편차)
 
@@ -181,7 +143,7 @@ python common_eval.py --data ml-100k --results results --out eval_out
 | Apriori | **0.222 ± 0.050** | **0.178 ± 0.015** | **0.287 ± 0.044** | N/A | N/A | 0.058 ± 0.004 |
 
 - 평점 예측은 Item-based CF가, Top-10 추천은 Apriori가 가장 좋았다. Apriori만 인기도 baseline을 다섯 fold 모두에서 넘었다.
-- 위 표는 fixed2 표 3과 같으며, fold 2–5가 파라미터 선택 데이터와 겹친다는 한계를 함께 적용한다. k-means는 silhouette 0.088로 그룹 분리가 약하고 Coverage도 0.026으로 좁았다. Apriori의 인기 편향은 이 데이터에서 정확도에 유리했으며, 평점이 적은 그룹에서는 인기도와의 P@10 차이가 0.015로 줄었다.
+- 위 표는 보고서 표 3과 같으며, fold 2–5가 파라미터 선택 데이터와 겹친다는 한계를 함께 적용한다. k-means는 silhouette 0.088로 그룹 분리가 약하고 Coverage도 0.026으로 좁았다. Apriori의 인기 편향은 이 데이터에서 정확도에 유리했으며, 평점이 적은 그룹에서는 인기도와의 P@10 차이가 0.015로 줄었다.
 - 최신 보고서 5.2절과 `eval_out/tab_cf_rec_analysis.csv`는 CF 추천의 약 65–85%가 train 평점이 모두 5점이어서 중심화 벡터가 0이고, 유사도 이웃 없이 영화 평균 5점으로 예측된 영화임을 설명한다. 단순히 평점 수가 적다는 설명에서 원인을 더 구체화했다.
 - 표와 그림: `eval_out/tab_final_report.csv`, `eval_out/fig_final_ranking.png`, `eval_out/fig_final_rmse.png`, `eval_out/fig_coldstart.png`
 
@@ -195,7 +157,7 @@ python common_eval.py --data ml-100k --results results --out eval_out
 
 ## AI-use statement
 
-아래 내역은 fixed2의 AI-use disclosure를 저장소 경로에 맞춰 옮긴 것이다. 보고서에서 한 행으로 묶은 고우현의 작업은 기존 README처럼 k-means와 저장소 구성으로 나누었다. 모델명은 사용자·보고서 표기이며 정확한 배포 ID·빌드를 독립적으로 확인한 것으로 해석하지 않는다.
+아래 내역은 보고서의 AI-use disclosure를 저장소 경로에 맞춰 옮긴 것이다. 보고서에서 한 행으로 묶은 고우현의 작업은 기존 README처럼 k-means와 저장소 구성으로 나누었다. 모델명은 사용자·보고서 표기이며 정확한 배포 ID·빌드를 독립적으로 확인한 것으로 해석하지 않는다.
 
 | 사용자 | 도구·모델, 기간 | 도움받은 작업 | 영향 받은 파일·섹션 | 검증·수정 방법 |
 | :---- | :---- | :---- | :---- | :---- |
