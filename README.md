@@ -4,11 +4,11 @@ SCE331 Data Mining 팀 프로젝트 (주제 1-A Movie Recommendation)
 
 - **팀:** 15
 - **팀원:** 이성호 (202220698) – 파트 A Item-based CF / 고우현 (202020788) – 파트 B k-means / 양기찬 (202220782) – 파트 C Apriori
-- **보고서:** `Team15_Report.pdf` (제출 commit: `[전체 commit hash]`)
+- **보고서:** `Team15_Report.pdf`
 
 저장소: [https://github.com/kowoohyeon/datamining_team15](https://github.com/kowoohyeon/datamining_team15)
 
-2026-12-04(KST)에 공유 Drive의 [`Z_final_submission/Team15_Report_fixed2.docx`](https://drive.google.com/file/d/1nFJ__eZ4vzyhuqrSMvcyFjmD_OShzOUV/view)를 기준으로 README의 평가 설명·결과·기여·AI 사용 내역을 맞췄다. 저장소의 `Team15_Report.pdf`도 같은 fixed2 원본을 Google 문서에서 PDF로 내보낸 10쪽 파일로 교체했다. fixed2 표지의 제출 commit은 아직 `[전체 commit hash 40자리]`로 남아 있다.
+2026-12-04(KST)에 공유 Drive의 [`Z_final_submission/Team15_Report_fixed2.docx`](https://drive.google.com/file/d/1nFJ__eZ4vzyhuqrSMvcyFjmD_OShzOUV/view)를 기준으로 README의 평가 설명·결과·기여·AI 사용 내역을 맞췄다. 저장소의 `Team15_Report.pdf`도 같은 fixed2 원본을 Google 문서에서 PDF로 내보낸 10쪽 파일로 교체했다.
 
 fixed2는 모든 notebook의 Colab CPU 실행과 담당자별 검증을 기록한다. 고우현은 2026-11-28 새 Colab 창에서 k-means를 다시 실행했고, Codex는 제공된 notebook·outputs·results에서 9개 코드 셀의 순차 실행·오류 없음·5-fold PASS를 확인했다. 고우현과 Codex가 나머지 네 notebook을 전체 재실행한 것으로 기록하지 않는다. 경로 정비로 실험 방법·파라미터를 바꾸지 않았다.
 
